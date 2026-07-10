@@ -1,0 +1,8 @@
+{
+  "appId": "com.naveenneog.aaduhuli",
+  "appName": "Aadu Huli",
+  "webDir": "web",
+  "android": {
+    "backgroundColor": "#0c1408"
+  }
+}

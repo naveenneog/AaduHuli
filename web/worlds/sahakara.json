@@ -1,0 +1,45 @@
+{
+  "id": "sahakara",
+  "title": "Sahakara — the Cooperative",
+  "kannada": "ಸಹಕಾರ",
+  "subtitle": "a modern reading",
+  "intent": "Small holders, organised into one sangha, outlast the powerful few who prey on them alone.",
+  "era": "modern",
+  "theme": {
+    "bg": "#0a1016",
+    "board": "#132234",
+    "node": "#1f7a6b",
+    "tiger": "#e5484d",
+    "goat": "#39c07a",
+    "accent": "#54b8ff",
+    "text": "#e7f0f6",
+    "fog": "#0a1016"
+  },
+  "sides": {
+    "tiger": { "name": "Sowcars", "en": "Predatory lenders", "glyph": "💰" },
+    "goat":  { "name": "Ryots",   "en": "Small farmers",     "glyph": "🌾" }
+  },
+  "voice": { "web": "en-IN", "azure": "en-IN-Neerja:DragonHDLatestNeural" },
+  "teachings": {
+    "start": [
+      { "text": "Three moneylenders circle a village of small farmers. Isolated, each farmer is easy to pick off; joined into a cooperative, they cannot be broken." },
+      { "text": "The old board, read anew: the tiger is any concentrated power, the herd is everyone it depends on. Organise before the season turns." }
+    ],
+    "tigerCapture": [
+      { "text": "A lone farmer, caught without allies, is swallowed by debt. The isolated are always the first taken.", "en": "The isolated fall first" },
+      { "text": "One holding is seized. Power feeds on whoever stands apart from the others.", "en": "Apart is exposed" },
+      { "text": "Another taken under. A movement with gaps in it is a movement the strong can leap straight through.", "en": "Gaps get exploited" }
+    ],
+    "goatBlock": [
+      { "text": "The cooperative closes every opening — no farmer left alone to be picked off, no room for the lender to move.", "en": "Leave no one alone" },
+      { "text": "Organised, the small holders hem the powerful in. Collective bargaining is just this wall, drawn on a board.", "en": "Collective bargaining" },
+      { "text": "The predator runs out of moves. Concentrated force is helpless once the many refuse to scatter.", "en": "Force runs out of room" }
+    ],
+    "tigerWin": [
+      { "text": "The sangha fractured and was picked apart holding by holding. Divided, even a majority loses.", "en": "Divided, the many lose" }
+    ],
+    "goatWin": [
+      { "text": "Every lender is boxed in; the cooperative holds the land. What no farmer could do alone, all of them did together.", "en": "Together, they hold the land" }
+    ]
+  }
+}

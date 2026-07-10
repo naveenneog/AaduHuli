@@ -1,0 +1,14 @@
+{
+  "name": "Aadu Huli — tigers & goats",
+  "short_name": "Aadu Huli",
+  "description": "The ancient Karnataka tigers-and-goats board game, reborn in glowing 3D.",
+  "start_url": "setup.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c1408",
+  "theme_color": "#0c1408",
+  "icons": [
+    { "src": "assets/brand/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

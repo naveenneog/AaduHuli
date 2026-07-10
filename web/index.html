@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Aadu Huli — tigers &amp; goats, reborn in 3D</title>
+  <meta name="theme-color" content="#0c1408" />
+  <meta name="description" content="Aadu Huli — the ancient Karnataka tigers-and-goats board game, rebuilt as a glowing 3D game with three worlds: the original forest hunt, a modern cooperative, and a Panchatantra fable." />
+  <meta property="og:title" content="Aadu Huli — tigers &amp; goats in 3D" />
+  <meta property="og:description" content="Three tigers hunt; united goats pen them in. An ancient Karnataka board game reborn in glowing 3D." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/brand/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
+  <meta property="og:image" content="assets/brand/hero.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <img class="hero-img" src="assets/brand/hero.png" alt="Aadu Huli — tigers and goats" />
+      <div class="kn">ಆಡು ಹುಲಿ</div>
+      <h1>Aadu Huli</h1>
+      <p>The ancient tigers-and-goats game of Karnataka, reborn in glowing 3D. Three tigers hunt a scattered
+        flock — but fifteen goats, standing together, can trap the mighty. <b>Weak alone, unbeatable united.</b></p>
+      <div class="cta">
+        <a class="primary" href="setup.html">Play now →</a>
+        <a class="ghost" href="https://github.com/naveenneog/AaduHuli/releases/latest/download/AaduHuli.apk">Android APK</a>
+      </div>
+    </div>
+
+    <div class="feat">
+      <div class="f"><b>Original intent, preserved</b><p>Not a symmetric abstract game — an asymmetric hunt.
+        Tigers jump to capture; goats win only by uniting until no tiger can move.</p></div>
+      <div class="f"><b>Three worlds, one board</b><p>The forest <i>Aranya</i>, a modern farmers' <i>Sahakara</i>
+        cooperative, and a <i>Panchatantra</i> fable — each re-reads the same lesson of collective strength.</p></div>
+      <div class="f"><b>Glowing 3D &amp; a mind to beat</b><p>Bloom-lit tigers and goats, mobile-first touch, and an
+        asymmetric AI that hunts as tigers or defends as goats.</p></div>
+    </div>
+
+    <p class="foot">Part of <a href="../index.html">Traditional Board Games</a> · reconstructed with original intent ·
+      built with GitHub Copilot CLI</p>
+  </div>
+  <script>
+    // progressively upgrade the hero image to the Sora intro film when present
+    (function () { var img = document.querySelector('.hero-img'); if (!img) return;
+      fetch('assets/brand/intro.mp4', { method: 'HEAD' }).then(function (r) { if (!r.ok) return;
+        var v = document.createElement('video'); v.className = 'hero-img'; v.src = 'assets/brand/intro.mp4';
+        v.poster = img.getAttribute('src'); v.autoplay = v.loop = v.muted = v.playsInline = true;
+        v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); img.replaceWith(v); }).catch(function () {}); })();
+  </script>
+</body>
+</html>

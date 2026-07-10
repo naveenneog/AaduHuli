@@ -1,0 +1,22 @@
+{
+  "name": "aadu-huli",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Aadu Huli — the ancient Karnataka tigers-and-goats board game, reborn in glowing 3D. Three tigers hunt a scattered flock; fifteen goats, united, pen them in. Weak alone, unbeatable together.",
+  "scripts": {
+    "test": "node --test",
+    "serve": "node scripts/serve.mjs",
+    "qa": "node tooling/qa.mjs",
+    "cap:add": "cap add android",
+    "cap:sync": "cap sync android"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "devDependencies": {
+    "@capacitor/android": "^7.4.4",
+    "@capacitor/cli": "^7.4.4",
+    "@capacitor/core": "^7.4.4",
+    "jsdom": "^29.1.1",
+    "playwright": "^1.61.1"
+  }
+}

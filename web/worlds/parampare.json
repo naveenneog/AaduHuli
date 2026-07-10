@@ -1,0 +1,46 @@
+{
+  "id": "parampare",
+  "title": "Parampare — the heritage board",
+  "kannada": "ಪರಂಪರೆ",
+  "subtitle": "carved wood & painted figurines",
+  "intent": "Even the weak, when they stand together, can hold the strong at bay.",
+  "era": "original",
+  "realistic": true,
+  "theme": {
+    "bg": "#1a1206",
+    "board": "#4a3218",
+    "node": "#8a6a2a",
+    "tiger": "#c8641e",
+    "goat": "#e6dcc2",
+    "accent": "#c89b4a",
+    "text": "#f2e8d0",
+    "fog": "#1a1206"
+  },
+  "sides": {
+    "tiger": { "name": "Huli", "en": "Tigers", "glyph": "🐯" },
+    "goat":  { "name": "Aadu", "en": "Goats",  "glyph": "🐐" }
+  },
+  "voice": { "web": "en-IN", "azure": "en-IN-Arjun:DragonHDLatestNeural" },
+  "teachings": {
+    "start": [
+      { "text": "This is the board as it was carved: hand-cut wood, brass lines, three painted tiger figurines and a flock of little goats. Bring the goats together before the hunt begins." },
+      { "text": "Played for generations on temple steps and verandas — the lesson older than the board: alone you are prey, together you are a wall." }
+    ],
+    "tigerCapture": [
+      { "text": "A tiger leaps the line and a goat is taken. A stray from the herd is the easiest meal.", "en": "The stray falls" },
+      { "text": "The pounce lands. Every goat that wandered from the flock is a goat the tigers were waiting for.", "en": "Never wander alone" },
+      { "text": "One less in the herd. Numbers alone are nothing without a wall of bodies between the tiger and the empty square.", "en": "A gap is an invitation" }
+    ],
+    "goatBlock": [
+      { "text": "The herd closes ranks — a tiger finds no line to leap and no square to step into. This is how the weak win.", "en": "Close the ranks" },
+      { "text": "Shoulder to shoulder, the goats leave the tiger nowhere to land. Force meets a patient wall.", "en": "A patient wall" },
+      { "text": "The hunter is being herded now. Take away its room and you take away its teeth.", "en": "Herd the hunter" }
+    ],
+    "tigerWin": [
+      { "text": "The herd broke apart and the tigers fed. Scattered, even a large flock cannot stand.", "en": "Division defeats the many" }
+    ],
+    "goatWin": [
+      { "text": "Every tiger is boxed in, unable to move or leap. The flock, united, has contained the mighty. This is the whole teaching of Aadu Huli.", "en": "Unity contains force" }
+    ]
+  }
+}

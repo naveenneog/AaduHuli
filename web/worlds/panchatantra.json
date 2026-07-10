@@ -1,0 +1,45 @@
+{
+  "id": "panchatantra",
+  "title": "Panchatantra — the Fable",
+  "kannada": "ಪಂಚತಂತ್ರ",
+  "subtitle": "the clever herd",
+  "intent": "In the old fables the strong are outwitted not by a hero, but by the many acting as one mind.",
+  "era": "fable",
+  "theme": {
+    "bg": "#140a18",
+    "board": "#2a1330",
+    "node": "#7a3ca0",
+    "tiger": "#ffb02e",
+    "goat": "#8be0ff",
+    "accent": "#ff6bd6",
+    "text": "#f3e6ff",
+    "fog": "#140a18"
+  },
+  "sides": {
+    "tiger": { "name": "Vyaghra", "en": "The tigers", "glyph": "🐅" },
+    "goat":  { "name": "Mekegalu", "en": "The kids",   "glyph": "🐏" }
+  },
+  "voice": { "web": "en-IN", "azure": "en-IN-Arjun:DragonHDLatestNeural" },
+  "teachings": {
+    "start": [
+      { "text": "As in the tales of the Panchatantra, three fierce tigers meet a herd that is small but wise. Wit and unity, not strength, decide this story." },
+      { "text": "The fable's promise: the clever weak, moving as one, turn the hunter's own hunger into a trap." }
+    ],
+    "tigerCapture": [
+      { "text": "A kid strays chasing sweeter grass and the tiger takes it. Curiosity without the herd is a short tale.", "en": "The straying kid" },
+      { "text": "One is lost. In every fable the animal that ignores the others' warning is the one that is caught.", "en": "Heed the herd" },
+      { "text": "The tiger dines. A clever herd that leaves a foolish gap is clever no longer.", "en": "Cleverness needs no gaps" }
+    ],
+    "goatBlock": [
+      { "text": "The herd weaves a net of bodies; the tiger, for all its teeth, cannot find a way through. Wit becomes a wall.", "en": "Wit becomes a wall" },
+      { "text": "As one mind the kids surround the hunter's paths. The trickster is out-tricked.", "en": "The trickster tricked" },
+      { "text": "The mighty one paces, cornered by creatures it meant to eat. This is the fable's favourite ending.", "en": "The favourite ending" }
+    ],
+    "tigerWin": [
+      { "text": "The herd forgot the moral and scattered; the tigers wrote the ending instead. Some fables are warnings.", "en": "A fable of warning" }
+    ],
+    "goatWin": [
+      { "text": "Boxed in on every side, the tigers cannot stir. The herd, clever and united, has won the way fables always promised. Iti — thus it is told.", "en": "Thus it is told" }
+    ]
+  }
+}

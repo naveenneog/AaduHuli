@@ -1,0 +1,448 @@
+// Aadu Huli — real 3D renderer (Three.js + Unreal bloom). Draws the triangular
+// lattice, glowing tiger/goat pieces, handles taps (raycast), animates steps,
+// jumps and captures, runs the asymmetric AI, and reveals the world's teaching
+// (with narration) on capture / trap / win. Pure rules live in logic.js.
+import * as THREE from '../vendor/three.module.js';
+import { EffectComposer } from '../vendor/EffectComposer.js';
+import { RenderPass } from '../vendor/RenderPass.js';
+import { UnrealBloomPass } from '../vendor/UnrealBloomPass.js';
+import { OutputPass } from '../vendor/OutputPass.js';
+import { newGame, legalMoves, applyMove, bestMove, movesFrom } from './logic.js';
+import { makeNode, makePiece } from './pieces3d.js';
+import { applyEnvironment, addContactShadow, applyRealistic, loadTexture, addTableWorld } from './sky.js';
+import { initTutorial } from './tutorial.js';
+import { createGrandEffects, playOpening } from './grand.js';
+import * as audio from './audio.js';
+
+const $ = (s) => document.querySelector(s);
+const hexInt = (h) => parseInt(String(h || '#000').replace('#', ''), 16) || 0;
+const hexBlend = (a, b, t) => { a = hexInt(a); b = hexInt(b); const ch = (s) => { const x = Math.round(((a >> s) & 255) + (((b >> s) & 255) - ((a >> s) & 255)) * t); return x; }; return '#' + ((1 << 24) | (ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).slice(1); };
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const easeIO = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+const tween = (dur, fn) => new Promise((res) => {
+  const t0 = performance.now();
+  const step = () => { const p = Math.min(1, (performance.now() - t0) / dur); fn(p); p < 1 ? requestAnimationFrame(step) : res(); };
+  requestAnimationFrame(step);
+});
+const rand = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+const SP = 1.35;   // node spacing in world units
+
+async function main() {
+  const params = new URLSearchParams(location.search);
+  let cfg = {};
+  try { cfg = JSON.parse(sessionStorage.getItem('ah.game') || '{}'); } catch { cfg = {}; }
+  const worldId = (params.get('world') || cfg.world || 'parampare').replace(/[^a-z]/gi, '');
+  const world = await (await fetch(`worlds/${worldId}.json`)).json();
+  const T = world.theme || {};
+  const REALISTIC = !!world.realistic;
+  const mode = params.get('mode') || cfg.mode || 'ai';           // 'ai' | 'hotseat'
+  const humanSide = (params.get('side') || cfg.side || 'G').toUpperCase() === 'T' ? 'T' : 'G';
+  const level = Math.max(1, Math.min(3, +(params.get('level') || cfg.level || 2)));
+  document.body.classList.add('cinematic-opening');
+  document.title = `${world.kannada || ''} · ${world.title} — Aadu Huli`;
+  $('#title').textContent = world.kannada || world.title;
+  $('#kn').textContent = world.title;
+
+  const controls = (side) => mode === 'hotseat' || side === humanSide;
+
+  // ---------------------------------------------------------------- state
+  let state = newGame();
+  let busy = true, selected = null, targets = [];
+
+  // ---------------------------------------------------------------- three
+  const MOBILE = matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 760;
+  const renderer = new THREE.WebGLRenderer({ antialias: !MOBILE, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, MOBILE ? 1.5 : 2));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.shadowMap.enabled = !MOBILE;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  $('#stage').appendChild(renderer.domElement);
+  const gl = renderer.getContext(); const gpuInfo = gl.getExtension('WEBGL_debug_renderer_info');
+  const softwareRenderer = gpuInfo && /swiftshader/i.test(gl.getParameter(gpuInfo.UNMASKED_RENDERER_WEBGL));
+
+  const scene = new THREE.Scene();
+  const bg = hexInt(T.bg || '#0c1408');
+  applyEnvironment(renderer, scene, { top: hexBlend(T.bg, T.accent, REALISTIC ? 0.10 : 0.20), mid: hexBlend(T.bg, T.board, REALISTIC ? 0.35 : 0.55), bottom: T.bg || '#0c1408' });
+  if (REALISTIC && !softwareRenderer) applyRealistic(renderer, scene, 'assets/realistic/env.jpg');
+  scene.fog = new THREE.Fog(hexInt(T.fog || T.bg || '#0c1408'), 26, 72);
+
+  const camera = new THREE.PerspectiveCamera(52, innerWidth / innerHeight, 0.1, 200);
+
+  scene.add(new THREE.HemisphereLight(hexInt(T.accent || '#e8c24a'), hexInt(T.board || '#1c2a12'), 0.75));
+  const key = new THREE.DirectionalLight(0xffd7a3, REALISTIC ? 1.18 : 1.08);
+  key.position.set(6, 13, 7);
+  if (!MOBILE) {
+    key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+    const d = 9; Object.assign(key.shadow.camera, { left: -d, right: d, top: d, bottom: -d, near: 1, far: 40 });
+    key.shadow.bias = -0.0002; key.shadow.normalBias = 0.03;
+  }
+  scene.add(key);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.14));
+
+  // bloom pipeline — this is what makes the emissive pieces "glow and glory"
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), REALISTIC ? 0.08 : (MOBILE ? 0.58 : 0.68), 0.9, REALISTIC ? 0.6 : 0.24);
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+
+  // ---------------------------------------------------------------- board build
+  const board = state.board;
+  const cx = 0, cz = (board.rows - 1) / 2;
+  const nodePos = board.nodes.map((n) => new THREE.Vector3((n.x) * SP + cx, 0, (n.y - cz) * SP));
+  const boardRadius = Math.max(...nodePos.map((p) => Math.hypot(p.x, p.z))) + 1.4;
+
+  // ground slab
+  const slab = new THREE.Mesh(
+    new THREE.CircleGeometry(boardRadius + 1.6, 48),
+    REALISTIC
+      ? new THREE.MeshStandardMaterial({ map: loadTexture('assets/realistic/board.jpg', [3, 3]), roughness: 0.55, metalness: 0.08, envMapIntensity: 1.15 })
+      : new THREE.MeshStandardMaterial({ color: hexInt(T.board || '#1c2a12'), roughness: 0.7, metalness: 0.22, envMapIntensity: 0.5 }),
+  );
+  slab.rotation.x = -Math.PI / 2; slab.position.y = -0.02; slab.receiveShadow = true; scene.add(slab);
+  addContactShadow(scene, boardRadius + 2.4, -0.015, 0.5);
+  if (REALISTIC) addTableWorld(scene, { radius: (boardRadius + 1.6) * 2.3, tableY: -0.12, woodUrl: 'assets/realistic/board.jpg', floorHex: hexInt(T.bg) });
+
+  // glowing edges between adjacent nodes
+  const edgeMat = new THREE.MeshStandardMaterial(REALISTIC
+    ? { color: hexInt(T.node), emissive: 0x000000, roughness: 0.4, metalness: 0.85, envMapIntensity: 1.2 }
+    : { color: hexInt(T.node), emissive: hexInt(T.node), emissiveIntensity: 0.7, roughness: 0.5, metalness: 0.3 });
+  const seen = new Set();
+  for (const n of board.nodes) for (const a of board.adj[n.id]) {
+    const key2 = n.id < a ? `${n.id}-${a}` : `${a}-${n.id}`;
+    if (seen.has(key2)) continue; seen.add(key2);
+    const p = nodePos[n.id], q = nodePos[a];
+    const len = p.distanceTo(q);
+    const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, len, 8), edgeMat);
+    tube.position.copy(p).add(q).multiplyScalar(0.5); tube.position.y = 0.02;
+    tube.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), q.clone().sub(p).normalize());
+    scene.add(tube);
+  }
+
+  // node discs
+  const nodeMat = new THREE.MeshStandardMaterial(REALISTIC
+    ? { color: hexInt(T.node), emissive: 0x000000, roughness: 0.4, metalness: 0.85, envMapIntensity: 1.2 }
+    : { color: hexInt(T.node), emissive: hexInt(T.node), emissiveIntensity: 0.35, roughness: 0.45, metalness: 0.4, envMapIntensity: 0.7 });
+  const ringMat = new THREE.MeshStandardMaterial(REALISTIC
+    ? { color: hexInt(T.accent), emissive: 0x000000, roughness: 0.35, metalness: 0.9, envMapIntensity: 1.3 }
+    : { color: hexInt(T.accent), emissive: hexInt(T.accent), emissiveIntensity: 0.5, roughness: 0.3, metalness: 0.5, envMapIntensity: 0.9 });
+  const nodeMeshes = board.nodes.map((n) => {
+    const g = makeNode(nodeMat, ringMat);
+    g.position.copy(nodePos[n.id]); g.userData.node = n.id; scene.add(g); return g;
+  });
+
+  // destination markers + selection ring (reused)
+  const markMat = new THREE.MeshStandardMaterial({ color: hexInt(T.accent), emissive: hexInt(T.accent), emissiveIntensity: 1.3, transparent: true, opacity: 0.9 });
+  const marks = [];
+  const selRing = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.05, 12, 32), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 1.6 }));
+  selRing.rotation.x = Math.PI / 2; selRing.visible = false; scene.add(selRing);
+
+  // ---------------------------------------------------------------- materials for pieces
+  const mkMat = (hex, emi) => new THREE.MeshStandardMaterial(REALISTIC
+    ? { color: hexInt(hex), emissive: 0x000000, roughness: 0.6, metalness: 0.12, envMapIntensity: 1.1 }
+    : { color: hexInt(hex), emissive: hexInt(hex), emissiveIntensity: emi, roughness: 0.32, metalness: 0.5, envMapIntensity: 0.7 });
+  const tigerMats = { body: mkMat(T.tiger, 0.42), dark: new THREE.MeshStandardMaterial({ color: 0x1a1008, emissive: 0x000000, roughness: 0.7 }), eye: mkMat(T.accent, 1.6) };
+  const goatMats = { body: mkMat(T.goat, 0.3), dark: new THREE.MeshStandardMaterial({ color: 0x3a2c1c, roughness: 0.8 }), eye: mkMat(T.accent, 1.4) };
+
+  const pieceMeshes = new Map();   // node id -> mesh
+  function spawn(kind, node) {
+    const m = makePiece(kind, kind === 'T' ? tigerMats : goatMats);
+    m.position.copy(nodePos[node]); m.userData.kind = kind; scene.add(m); pieceMeshes.set(node, m);
+    return m;
+  }
+  // initial tigers
+  state.cells.forEach((c, i) => { if (c === 'T') spawn('T', i); });
+
+  // ---------------------------------------------------------------- camera fit + controls
+  let az = 0, pol = MOBILE ? 0.62 : 0.72, dist = boardRadius / Math.tan((camera.fov * Math.PI / 180) / 2) * (MOBILE ? 1.15 : 1.0);
+  const target = new THREE.Vector3(0, 0, 0);
+  function place() {
+    pol = Math.max(0.18, Math.min(1.35, pol));
+    dist = Math.max(boardRadius * 0.8, Math.min(boardRadius * 3, dist));
+    camera.position.set(
+      target.x + dist * Math.sin(pol) * Math.sin(az),
+      target.y + dist * Math.cos(pol),
+      target.z + dist * Math.sin(pol) * Math.cos(az),
+    );
+    camera.lookAt(target);
+  }
+  place();
+  const grand = createGrandEffects({ scene, boardRadius, accent: hexInt(T.accent), realistic: REALISTIC, mobile: MOBILE });
+
+  const canvas = renderer.domElement;
+  const ptrs = new Map(); let dragged = false, pinchD = 0;
+  canvas.addEventListener('pointerdown', (e) => { ptrs.set(e.pointerId, e); dragged = false; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!ptrs.has(e.pointerId)) return;
+    const prev = ptrs.get(e.pointerId); ptrs.set(e.pointerId, e);
+    if (ptrs.size === 2) {
+      const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      if (pinchD) { dist *= pinchD / d; place(); } pinchD = d; dragged = true;
+    } else if (ptrs.size === 1 && (e.buttons || e.pressure)) {
+      const dx = e.clientX - prev.clientX, dy = e.clientY - prev.clientY;
+      if (Math.abs(dx) + Math.abs(dy) > 2) dragged = true;
+      az -= dx * 0.006; pol -= dy * 0.006; place();
+    }
+  });
+  const endPtr = (e) => {
+    const tracked = ptrs.has(e.pointerId);
+    ptrs.delete(e.pointerId);
+    if (ptrs.size < 2) pinchD = 0;
+    if (tracked && !dragged && e.type === 'pointerup') onTap(e);
+  };
+  canvas.addEventListener('pointerup', endPtr);
+  canvas.addEventListener('pointercancel', (e) => ptrs.delete(e.pointerId));
+  canvas.addEventListener('wheel', (e) => { dist *= 1 + Math.sign(e.deltaY) * 0.08; place(); }, { passive: true });
+
+  addEventListener('resize', () => {
+    camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); place();
+  });
+
+  // ---------------------------------------------------------------- raycast tap
+  const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2();
+  function pickNode(e) {
+    ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    // intersect node meshes (recursive) and pieces; map to nearest node id
+    const objs = [...nodeMeshes, ...pieceMeshes.values()];
+    const hits = ray.intersectObjects(objs, true);
+    if (!hits.length) return null;
+    let o = hits[0].object; while (o && o.userData.node === undefined && o.parent) o = o.parent;
+    if (o && o.userData.node !== undefined) return o.userData.node;
+    // piece hit -> find its node
+    for (const [node, mesh] of pieceMeshes) { let p = hits[0].object; while (p) { if (p === mesh) return node; p = p.parent; } }
+    return null;
+  }
+
+  function onTap(e) {
+    if (busy || state.winner || !controls(state.turn)) return;
+    const node = pickNode(e); if (node === null) return;
+    clearHint();
+    audio.unlock(worldId); 
+    const side = state.turn;
+    // placement: goats tap an empty node to place
+    if (side === 'G' && state.phase === 'placement') {
+      if (state.cells[node] === null) commit({ type: 'place', to: node });
+      return;
+    }
+    // movement: select own piece, then a destination
+    if (state.cells[node] === side) {
+      selected = node; targets = movesFrom(state, node); showTargets(); return;
+    }
+    if (selected !== null) {
+      const mv = targets.find((m) => m.to === node);
+      if (mv) { clearTargets(); commit(mv); }
+    }
+  }
+
+  function showTargets() {
+    clearTargets();
+    selRing.visible = true; selRing.position.copy(nodePos[selected]); selRing.position.y = 0.06;
+    for (const m of targets) {
+      const mk = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.05, 20), markMat);
+      mk.position.copy(nodePos[m.to]); mk.position.y = 0.05; mk.userData.mark = true; scene.add(mk); marks.push(mk);
+    }
+  }
+  function clearTargets() { selRing.visible = false; for (const m of marks) scene.remove(m); marks.length = 0; }
+
+  // ---------------------------------------------------------------- commit + animate
+  async function commit(move) {
+    if (busy) return; busy = true; selected = null; clearTargets(); clearHint();
+    const prev = state; state = applyMove(prev, move);
+    await animate(prev, move, state.event);
+    updateHud();
+    // teaching reveals
+    if (state.event && state.event.captured) {
+      await reveal('capture', rand(world.teachings.tigerCapture));
+    } else if (trapMoment(prev, state)) {
+      await reveal('trap', rand(world.teachings.goatBlock));
+    }
+    if (state.winner) { await onWin(); busy = false; return; }
+    busy = false;
+    loop();
+  }
+
+  // detect the "goats close in" moment: tiger mobility just dropped to a low ebb
+  let lastTigerMob = Infinity;
+  function trapMoment(prev, next) {
+    const mob = legalMoves(next, 'T').length;
+    const drop = mob <= 2 && mob < lastTigerMob && next.turn === 'T';
+    lastTigerMob = mob;
+    return drop && next.event && next.event.side === 'G';
+  }
+
+  async function animate(prev, move, ev) {
+    if (move.type === 'place') {
+      const m = spawn('G', move.to); m.scale.setScalar(0.01);
+      audio.sfx('place');
+      await tween(260, (p) => m.scale.setScalar(0.92 * easeIO(p)));
+      return;
+    }
+    const mesh = pieceMeshes.get(move.from); if (!mesh) return;
+    pieceMeshes.delete(move.from);
+    const from = nodePos[move.from], to = nodePos[move.to];
+    const lift = move.type === 'jump' ? 1.1 : 0.4;
+    audio.sfx(move.type === 'jump' ? 'jump' : 'step');
+    // captured goat (jump): fade during the arc
+    let victim = null; if (move.type === 'jump') { victim = pieceMeshes.get(move.over); pieceMeshes.delete(move.over); }
+    faceToward(mesh, from, to);
+    await tween(move.type === 'jump' ? 460 : 320, (p) => {
+      const e = easeIO(p);
+      mesh.position.set(from.x + (to.x - from.x) * e, Math.sin(e * Math.PI) * lift, from.z + (to.z - from.z) * e);
+      if (victim && p > 0.4) { const q = Math.min(1, (p - 0.4) / 0.5); victim.scale.setScalar(0.92 * (1 - q)); victim.position.y = q * 0.6; }
+    });
+    mesh.position.copy(to); mesh.position.y = 0;
+    pieceMeshes.set(move.to, mesh);
+    if (victim) {
+      scene.remove(victim);
+      const capturedAt = ev?.over ?? move.over;
+      if (capturedAt !== undefined) grand.burst(nodePos[capturedAt]);
+      audio.sfx('capture');
+    }
+  }
+
+  function faceToward(mesh, from, to) {
+    const ang = Math.atan2(to.x - from.x, to.z - from.z);
+    mesh.rotation.y = ang;
+  }
+
+  // ---------------------------------------------------------------- AI / turn loop
+  async function loop() {
+    if (state.winner || busy) return;
+    if (controls(state.turn)) { hintTurn(); return; }         // human — wait for tap
+    // AI side
+    busy = true; $('#thinking').classList.add('show');
+    await wait(220);
+    const mv = await Promise.resolve().then(() => bestMove(state, level));
+    $('#thinking').classList.remove('show');
+    if (!mv) { state = { ...state, turn: state.turn === 'G' ? 'T' : 'G' }; busy = false; return loop(); }
+    const prev = state; state = applyMove(prev, mv);
+    await animate(prev, mv, state.event); updateHud();
+    if (state.event && state.event.captured) await reveal('capture', rand(world.teachings.tigerCapture));
+    else if (trapMoment(prev, state)) await reveal('trap', rand(world.teachings.goatBlock));
+    if (state.winner) { await onWin(); busy = false; return; }
+    busy = false; loop();
+  }
+
+  // ---------------------------------------------------------------- reveal card + narration
+  const card = $('#card');
+  async function reveal(kind, teaching) {
+    if (!teaching) return;
+    card.querySelector('.kind').textContent = kind === 'capture' ? 'Capture' : kind === 'trap' ? 'The wall closes' : 'Teaching';
+    card.querySelector('.kind').className = `kind ${kind}`;
+    card.querySelector('.en').textContent = teaching.en || '';
+    card.querySelector('.m').textContent = teaching.text;
+    card.classList.add('show');
+    audio.narrate(teaching.text, world);
+    await wait(2100);
+    card.classList.remove('show');
+    await wait(240);
+  }
+
+  async function onWin() {
+    const goatsWin = state.winner === 'G';
+    const t = rand(goatsWin ? world.teachings.goatWin : world.teachings.tigerWin);
+    audio.sfx(goatsWin ? 'win' : 'lose');
+    const ov = $('#win');
+    ov.querySelector('#winTitle').textContent = goatsWin
+      ? `${world.sides.goat.name} prevail` : `${world.sides.tiger.name} prevail`;
+    ov.querySelector('#winText').textContent = t.text;
+    ov.classList.add('show');
+    grand.victoryShower();
+    audio.narrate(t.text, world);
+  }
+
+  // ---------------------------------------------------------------- hint engine
+  const hintRings = []; let hintTimer = null;
+  function clearHint() { for (const r of hintRings) scene.remove(r); hintRings.length = 0; const h = $('#hint'); if (h) h.classList.remove('show'); if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; } }
+  function addHintRing(node, color) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.055, 12, 32), new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 1.7 })); r.rotation.x = Math.PI / 2; r.position.copy(nodePos[node]); r.position.y = 0.12; scene.add(r); hintRings.push(r); }
+  function showHint() {
+    if (busy || state.winner || !controls(state.turn)) return;
+    const mv = bestMove(state, 3); if (!mv) return;
+    clearHint();
+    let txt;
+    if (mv.type === 'place') { txt = 'Place a goat on the glowing point — it tightens your wall and starves the tigers of room.'; addHintRing(mv.to, hexInt(T.accent)); }
+    else if (mv.type === 'jump') { txt = 'Jump this tiger over the goat into the glowing point — that captures a goat.'; addHintRing(mv.from, 0xffffff); addHintRing(mv.to, hexInt(T.accent)); }
+    else { txt = state.turn === 'T' ? 'Move this tiger to the glowing point to stay free and threaten a jump.' : 'Slide this goat to the glowing point to close the net around a tiger.'; addHintRing(mv.from, 0xffffff); addHintRing(mv.to, hexInt(T.accent)); }
+    const h = $('#hint'); if (h) { h.textContent = '💡 ' + txt; h.classList.add('show'); }
+    hintTimer = setTimeout(clearHint, 5200);
+  }
+
+  // ---------------------------------------------------------------- HUD
+  function updateHud() {
+    $('#cap').textContent = `${state.goatsCaptured}/${state.captureGoal}`;
+    $('#place').textContent = state.phase === 'placement' ? String(state.goatsToPlace) : '—';
+    $('#turnLabel').textContent = state.turn === 'T' ? world.sides.tiger.name : world.sides.goat.name;
+    $('#turnDot').style.background = state.turn === 'T' ? T.tiger : T.goat;
+    $('#phase').textContent = state.phase === 'placement' ? 'Placing' : 'Moving';
+  }
+  function hintTurn() {
+    const you = controls(state.turn);
+    $('#status').textContent = !you ? 'Thinking…'
+      : state.turn === 'G' && state.phase === 'placement' ? 'Tap an empty point to place a goat'
+      : `Tap a ${state.turn === 'T' ? world.sides.tiger.name : world.sides.goat.name} piece, then its destination`;
+  }
+
+  updateHud();
+
+  // ---------------------------------------------------------------- render loop
+  (function frame() {
+    selRing.rotation.z += 0.03;
+    const t = performance.now() * 0.004;
+    for (const mk of marks) mk.position.y = 0.06 + Math.sin(t + mk.position.x) * 0.03;
+    for (const r of hintRings) { r.rotation.z += 0.05; r.scale.setScalar(1 + Math.sin(t * 1.6) * 0.13); }
+    grand.update();
+    composer.render();
+    requestAnimationFrame(frame);
+  })();
+
+  // ---------------------------------------------------------------- controls wiring
+  $('#restart').addEventListener('click', () => { location.reload(); });
+  addEventListener('pointerdown', () => audio.unlock(worldId), { once: true });
+  $('#winAgain')?.addEventListener('click', () => location.reload());
+  $('#hintBtn')?.addEventListener('click', showHint);
+  initTutorial({ key: 'ah.tut.v1', title: 'How to play', accent: T.accent, steps: [
+    { icon: '🐯', title: 'Aadu Huli', text: 'Three tigers hunt fifteen goats. You can play either side. The goats are weak alone but win by working together.' },
+    { icon: '🐐', title: 'Goats place first', text: "On the goats' turn, tap an empty point to place a goat. All fifteen must be placed before any goat may move." },
+    { icon: '🕸️', title: 'Goats build a wall', text: 'Once all are placed, tap a goat then an adjacent point to move it. Trap the tigers so none can move or jump — that wins.' },
+    { icon: '🐅', title: 'Tigers hunt', text: 'Tap a tiger then a point to move. Jump straight over one goat into the empty point beyond to capture it. Six captures wins.' },
+    { icon: '💡', title: 'Ask for a hint', text: 'Tap 💡 Hint any time and the game will glow a strong move for you — and explain why.' },
+  ] });
+
+  // ---------------------------------------------------------------- QA / debug hook
+  window.__ah = {
+    get state() { return state; },
+    get busy() { return busy; },
+    world,
+    legalMoves: () => legalMoves(state),
+    play: (mv) => commit(mv),
+    async autoplay(n = 40) {
+      for (let i = 0; i < n && !state.winner; i++) {
+        while (busy) await wait(30);
+        const mv = bestMove(state, 2); if (!mv) break;
+        await commit(mv); await wait(20);
+      }
+      return { winner: state.winner, captured: state.goatsCaptured };
+    },
+    rendererInfo: () => renderer.info.render,
+  };
+
+  playOpening({
+    world,
+    canvas,
+    getView: () => ({ az, pol, dist }),
+    setView: (view) => { az = view.az; pol = view.pol; dist = view.dist; },
+    place,
+    reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+  }).finally(() => {
+    document.body.classList.remove('cinematic-opening');
+    busy = false;
+    loop();
+  });
+}
+
+main().catch((e) => { console.error(e); const s = document.querySelector('#status'); if (s) s.textContent = 'Error: ' + e.message; });
