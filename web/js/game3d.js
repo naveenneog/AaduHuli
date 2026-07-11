@@ -12,6 +12,7 @@ import { makeNode, makePiece } from './pieces3d.js';
 import { applyEnvironment, addContactShadow, applyRealistic, loadTexture, addTableWorld } from './sky.js';
 import { initTutorial } from './tutorial.js';
 import { createGrandEffects, playOpening } from './grand.js';
+import { initSettings, applySettings } from './settings.js';
 import * as audio from './audio.js';
 
 const $ = (s) => document.querySelector(s);
@@ -49,6 +50,7 @@ async function main() {
   // ---------------------------------------------------------------- state
   let state = newGame();
   let busy = true, selected = null, targets = [];
+  let settingsApi = null;
 
   // ---------------------------------------------------------------- three
   const MOBILE = matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 760;
@@ -301,6 +303,7 @@ async function main() {
       scene.remove(victim);
       const capturedAt = ev?.over ?? move.over;
       if (capturedAt !== undefined) grand.burst(nodePos[capturedAt]);
+      settingsApi?.haptic('capture');
       audio.sfx('capture');
     }
   }
@@ -353,6 +356,7 @@ async function main() {
     ov.querySelector('#winText').textContent = t.text;
     ov.classList.add('show');
     grand.victoryShower();
+    settingsApi?.haptic('win');
     audio.narrate(t.text, world);
   }
 
@@ -412,6 +416,11 @@ async function main() {
     { icon: '🐅', title: 'Tigers hunt', text: 'Tap a tiger then a point to move. Jump straight over one goat into the empty point beyond to capture it. Six captures wins.' },
     { icon: '💡', title: 'Ask for a hint', text: 'Tap 💡 Hint any time and the game will glow a strong move for you — and explain why.' },
   ] });
+  settingsApi = initSettings({
+    id: 'ah',
+    accent: T.accent,
+    onChange: (settings) => applySettings(settings, { bloomPass: bloom, grand, audio }),
+  });
 
   // ---------------------------------------------------------------- QA / debug hook
   window.__ah = {
@@ -429,6 +438,7 @@ async function main() {
       return { winner: state.winner, captured: state.goatsCaptured };
     },
     rendererInfo: () => renderer.info.render,
+    settingsInfo: () => ({ ...settingsApi.get(), bloomEnabled: bloom.enabled, bloomStrength: bloom.strength, grand: grand.info() }),
   };
 
   playOpening({
@@ -437,7 +447,7 @@ async function main() {
     getView: () => ({ az, pol, dist }),
     setView: (view) => { az = view.az; pol = view.pol; dist = view.dist; },
     place,
-    reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+    reducedMotion: settingsApi.get().reducedMotion || matchMedia('(prefers-reduced-motion: reduce)').matches,
   }).finally(() => {
     document.body.classList.remove('cinematic-opening');
     busy = false;
