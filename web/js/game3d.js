@@ -16,6 +16,7 @@ import { initSettings, applySettings } from './settings.js';
 import { initSave } from './save.js';
 import { createCoachOverlay } from './coach3d.js';
 import { initLearn } from './learn.js';
+import { setLang as i18nSetLang, savedLang, loadWorldI18n, t as tr } from './i18n.js';
 import * as audio from './audio.js';
 
 const $ = (s) => document.querySelector(s);
@@ -38,6 +39,7 @@ async function main() {
   try { cfg = JSON.parse(sessionStorage.getItem('ah.game') || '{}'); } catch { cfg = {}; }
   const worldId = (params.get('world') || cfg.world || 'parampare').replace(/[^a-z]/gi, '');
   const world = await (await fetch(`worlds/${worldId}.json`)).json();
+  const uiLang = savedLang('ah'); i18nSetLang(uiLang); audio.setLang(uiLang); await loadWorldI18n(worldId);
   const T = world.theme || {};
   const REALISTIC = !!world.realistic;
   const mode = params.get('mode') || cfg.mode || 'ai';           // 'ai' | 'hotseat'
@@ -354,7 +356,7 @@ async function main() {
     card.querySelector('.kind').textContent = kind === 'capture' ? 'Capture' : kind === 'trap' ? 'The wall closes' : 'Teaching';
     card.querySelector('.kind').className = `kind ${kind}`;
     card.querySelector('.en').textContent = teaching.en || '';
-    card.querySelector('.m').textContent = teaching.text;
+    card.querySelector('.m').textContent = tr(teaching.text);
     card.classList.add('show');
     audio.narrate(teaching.text, world);
     await wait(2100);
@@ -371,7 +373,7 @@ async function main() {
     const ov = $('#win');
     ov.querySelector('#winTitle').textContent = goatsWin
       ? `${world.sides.goat.name} prevail` : `${world.sides.tiger.name} prevail`;
-    ov.querySelector('#winText').textContent = t.text;
+    ov.querySelector('#winText').textContent = tr(t.text);
     ov.classList.add('show');
     grand.victoryShower();
     settingsApi?.haptic('win');
