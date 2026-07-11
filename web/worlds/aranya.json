@@ -5,6 +5,7 @@
   "subtitle": "the original hunt",
   "intent": "Even the weak, when they stand together, can hold the strong at bay.",
   "era": "original",
+  "realistic": true,
   "theme": {
     "bg": "#0c1408",
     "board": "#1c2a12",

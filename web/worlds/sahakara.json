@@ -5,6 +5,7 @@
   "subtitle": "a modern reading",
   "intent": "Small holders, organised into one sangha, outlast the powerful few who prey on them alone.",
   "era": "modern",
+  "realistic": true,
   "theme": {
     "bg": "#0a1016",
     "board": "#132234",

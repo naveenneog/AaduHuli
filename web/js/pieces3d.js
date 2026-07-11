@@ -1,8 +1,8 @@
 // Procedural 3D world objects for Aadu Huli (Three.js): a crouching tiger and a
-// horned goat, built from primitives so they glow under the bloom pass. Each
+// horned goat, built from primitives and styled by the supplied materials. Each
 // builder takes a small material set { body, dark, eye } and returns a Group
-// whose base sits at y = 0, facing +Z. Kept low-poly and emissive on purpose —
-// the UnrealBloomPass turns the emissive channel into the "glow and glory".
+// whose base sits at y = 0, facing +Z. Realistic worlds use matte painted PBR;
+// stylised material sets can still add emissive colour without changing geometry.
 import * as THREE from '../vendor/three.module.js';
 
 const mesh = (geo, mat, cast = true) => { const m = new THREE.Mesh(geo, mat); m.castShadow = cast; m.receiveShadow = false; return m; };
@@ -24,54 +24,97 @@ export function makeTiger(mats) {
   const { body, dark, eye } = mats;
   const g = new THREE.Group();
 
-  // crouched, elongated torso along +Z
-  const torso = mesh(new THREE.SphereGeometry(0.28, 22, 16), body);
-  torso.scale.set(0.82, 0.72, 1.35);
-  torso.position.set(0, 0.34, 0);
-  g.add(torso);
+  const sphere = (radius, scale, position, mat = body) => {
+    const part = mesh(new THREE.SphereGeometry(radius, 20, 14), mat);
+    part.scale.set(...scale);
+    part.position.set(...position);
+    g.add(part);
+    return part;
+  };
+  const limb = (from, to, radius) => {
+    const a = new THREE.Vector3(...from), b = new THREE.Vector3(...to);
+    const part = mesh(new THREE.CylinderGeometry(radius * 0.9, radius, a.distanceTo(b), 10), body);
+    part.position.copy(a).add(b).multiplyScalar(0.5);
+    part.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+    g.add(part);
+  };
 
-  // haunches
-  const rump = mesh(new THREE.SphereGeometry(0.24, 18, 14), body);
-  rump.scale.set(0.9, 0.9, 0.9); rump.position.set(0, 0.36, -0.26); g.add(rump);
+  // A low stalking body: broad raised haunches taper into a lower chest.
+  sphere(1, [0.30, 0.23, 0.48], [0, 0.35, -0.04]);
+  sphere(1, [0.32, 0.27, 0.30], [0, 0.40, -0.31]);
+  sphere(1, [0.27, 0.20, 0.30], [0, 0.30, 0.30]);
+  sphere(1, [0.19, 0.17, 0.20], [0, 0.34, 0.48]);
 
-  // neck + head forward and slightly low (stalking)
-  const head = mesh(new THREE.SphereGeometry(0.2, 20, 16), body);
-  head.scale.set(1, 0.9, 1); head.position.set(0, 0.42, 0.42); g.add(head);
-  const muzzle = mesh(new THREE.SphereGeometry(0.11, 16, 12), body);
-  muzzle.scale.set(1, 0.8, 1.1); muzzle.position.set(0, 0.36, 0.58); g.add(muzzle);
-  const nose = mesh(new THREE.SphereGeometry(0.04, 10, 8), dark);
-  nose.position.set(0, 0.37, 0.66); g.add(nose);
+  // Rounded skull, broad two-lobed muzzle and blunt nose.
+  sphere(1, [0.19, 0.16, 0.19], [0, 0.39, 0.59]);
+  sphere(1, [0.078, 0.055, 0.09], [-0.048, 0.32, 0.75]);
+  sphere(1, [0.078, 0.055, 0.09], [0.048, 0.32, 0.75]);
+  sphere(1, [0.043, 0.027, 0.036], [0, 0.325, 0.825], dark);
 
-  // ears
+  // Small rounded ears with dark inset faces.
   for (const s of [-1, 1]) {
-    const ear = mesh(new THREE.ConeGeometry(0.07, 0.11, 12), body);
-    ear.position.set(0.11 * s, 0.56, 0.36); ear.rotation.x = -0.2; g.add(ear);
+    sphere(1, [0.067, 0.052, 0.038], [0.13 * s, 0.51, 0.53]);
+    sphere(1, [0.037, 0.029, 0.014], [0.132 * s, 0.515, 0.562], dark);
+    sphere(1, [0.044, 0.023, 0.014], [0.073 * s, 0.42, 0.752], dark);
+    sphere(1, [0.014, 0.011, 0.008], [0.073 * s, 0.422, 0.765], eye);
   }
-  // eyes (glow)
+
+  // Curved forehead markings follow the skull instead of hovering above it.
+  for (const s of [-1, 0, 1]) {
+    const curve = new THREE.CatmullRomCurve3(s === 0
+      ? [new THREE.Vector3(0, 0.545, 0.57), new THREE.Vector3(0, 0.50, 0.64), new THREE.Vector3(0, 0.455, 0.69)]
+      : [new THREE.Vector3(0.105 * s, 0.51, 0.57), new THREE.Vector3(0.085 * s, 0.475, 0.64), new THREE.Vector3(0.068 * s, 0.445, 0.69)]);
+    g.add(mesh(new THREE.TubeGeometry(curve, 10, 0.011, 6, false), dark, false));
+  }
+
+  // Four planted, bent legs. Flattened paws sit exactly on the y=0 ground plane.
   for (const s of [-1, 1]) {
-    const e = mesh(new THREE.SphereGeometry(0.028, 8, 8), eye, false);
-    e.position.set(0.08 * s, 0.45, 0.56); g.add(e);
+    limb([0.20 * s, 0.31, 0.32], [0.22 * s, 0.13, 0.47], 0.065);
+    limb([0.22 * s, 0.13, 0.47], [0.22 * s, 0.065, 0.57], 0.055);
+    sphere(1, [0.085, 0.045, 0.12], [0.22 * s, 0.045, 0.59]);
+
+    sphere(1, [0.18, 0.20, 0.20], [0.22 * s, 0.34, -0.30]);
+    limb([0.23 * s, 0.31, -0.31], [0.27 * s, 0.14, -0.45], 0.075);
+    limb([0.27 * s, 0.14, -0.45], [0.24 * s, 0.06, -0.31], 0.055);
+    sphere(1, [0.09, 0.045, 0.13], [0.24 * s, 0.045, -0.25]);
   }
 
-  // four short legs
-  const legGeo = new THREE.CylinderGeometry(0.055, 0.05, 0.3, 10);
-  for (const [x, z] of [[-0.16, 0.28], [0.16, 0.28], [-0.17, -0.28], [0.17, -0.28]]) {
-    const leg = mesh(legGeo, body); leg.position.set(x, 0.15, z); g.add(leg);
+  // Long tube tail sweeps behind the rump and curls upward at its tip.
+  const tailCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, 0.42, -0.48),
+    new THREE.Vector3(-0.10, 0.39, -0.62),
+    new THREE.Vector3(-0.28, 0.34, -0.78),
+    new THREE.Vector3(-0.42, 0.40, -0.72),
+    new THREE.Vector3(-0.37, 0.51, -0.58),
+  ]);
+  g.add(mesh(new THREE.TubeGeometry(tailCurve, 28, 0.036, 8, false), body));
+  for (const t of [0.38, 0.62, 0.82]) {
+    const point = tailCurve.getPoint(t), tangent = tailCurve.getTangent(t);
+    const band = mesh(new THREE.CylinderGeometry(0.043, 0.043, 0.045, 10), dark, false);
+    band.position.copy(point);
+    band.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tangent);
+    g.add(band);
   }
-  // tail — a small arc that curves up behind
-  const tail = mesh(new THREE.TorusGeometry(0.2, 0.03, 8, 20, Math.PI * 1.1), body);
-  tail.position.set(0, 0.5, -0.42); tail.rotation.set(Math.PI * 0.5, 0, -0.5); g.add(tail);
 
-  // dark stripes across the back
-  for (let i = 0; i < 5; i++) {
-    const stripe = mesh(new THREE.BoxGeometry(0.5, 0.02, 0.05), dark, false);
-    stripe.position.set(0, 0.58 - Math.abs(i - 2) * 0.02, 0.2 - i * 0.16);
-    stripe.rotation.z = (i % 2 ? 0.12 : -0.12);
+  // Thin raised bands hug the torso's curved surface, wrapping across back and flanks.
+  const bands = [
+    [-0.36, 0.40, 0.330, 0.80],
+    [-0.23, 0.39, 0.335, 0.78],
+    [-0.09, 0.36, 0.315, 0.75],
+    [0.06, 0.34, 0.305, 0.72],
+    [0.20, 0.32, 0.275, 0.70],
+  ];
+  const arc = Math.PI * 1.08;
+  for (const [z, y, radius, yScale] of bands) {
+    const stripe = mesh(new THREE.TorusGeometry(radius, 0.023, 7, 28, arc), dark, false);
+    stripe.position.set(0, y, z);
+    stripe.rotation.z = -(arc - Math.PI) / 2;
+    stripe.scale.y = yScale;
     g.add(stripe);
   }
 
   g.userData.faces = true;   // renderer may turn it toward prey
-  g.scale.setScalar(0.92);
+  g.scale.setScalar(0.88);
   return g;
 }
 

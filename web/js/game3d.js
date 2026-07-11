@@ -105,12 +105,12 @@ async function main() {
   const slab = new THREE.Mesh(
     new THREE.CircleGeometry(boardRadius + 1.6, 48),
     REALISTIC
-      ? new THREE.MeshStandardMaterial({ map: loadTexture('assets/realistic/board.jpg', [3, 3]), roughness: 0.55, metalness: 0.08, envMapIntensity: 1.15 })
+      ? new THREE.MeshStandardMaterial({ map: loadTexture(`assets/${worldId}/board.jpg`, [3, 3]), roughness: 0.55, metalness: 0.08, envMapIntensity: 1.15 })
       : new THREE.MeshStandardMaterial({ color: hexInt(T.board || '#1c2a12'), roughness: 0.7, metalness: 0.22, envMapIntensity: 0.5 }),
   );
   slab.rotation.x = -Math.PI / 2; slab.position.y = -0.02; slab.receiveShadow = true; scene.add(slab);
   addContactShadow(scene, boardRadius + 2.4, -0.015, 0.5);
-  if (REALISTIC) addTableWorld(scene, { radius: (boardRadius + 1.6) * 2.3, tableY: -0.12, woodUrl: 'assets/realistic/board.jpg', floorHex: hexInt(T.bg) });
+  if (REALISTIC) addTableWorld(scene, { radius: (boardRadius + 1.6) * 2.3, tableY: -0.12, woodUrl: `assets/${worldId}/board.jpg`, floorHex: hexInt(T.bg) });
 
   // glowing edges between adjacent nodes
   const edgeMat = new THREE.MeshStandardMaterial(REALISTIC

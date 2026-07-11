@@ -5,6 +5,7 @@
   "subtitle": "the clever herd",
   "intent": "In the old fables the strong are outwitted not by a hero, but by the many acting as one mind.",
   "era": "fable",
+  "realistic": true,
   "theme": {
     "bg": "#140a18",
     "board": "#2a1330",
