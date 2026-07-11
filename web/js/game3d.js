@@ -14,6 +14,7 @@ import { initTutorial } from './tutorial.js';
 import { createGrandEffects, playOpening } from './grand.js';
 import { initSettings, applySettings } from './settings.js';
 import { initSave } from './save.js';
+import { createCoachOverlay } from './coach3d.js';
 import * as audio from './audio.js';
 
 const $ = (s) => document.querySelector(s);
@@ -174,6 +175,7 @@ async function main() {
   }
   place();
   const grand = createGrandEffects({ scene, boardRadius, accent: hexInt(T.accent), realistic: REALISTIC, mobile: MOBILE });
+  const coach = createCoachOverlay({ scene });
 
   const canvas = renderer.domElement;
   const ptrs = new Map(); let dragged = false, pinchD = 0;
@@ -366,17 +368,39 @@ async function main() {
   }
 
   // ---------------------------------------------------------------- hint engine
-  const hintRings = []; let hintTimer = null;
-  function clearHint() { for (const r of hintRings) scene.remove(r); hintRings.length = 0; const h = $('#hint'); if (h) h.classList.remove('show'); if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; } }
-  function addHintRing(node, color) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.055, 12, 32), new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 1.7 })); r.rotation.x = Math.PI / 2; r.position.copy(nodePos[node]); r.position.y = 0.12; scene.add(r); hintRings.push(r); }
+  let hintTimer = null;
+  function clearHint() { coach.clear(); const h = $('#hint'); if (h) h.classList.remove('show'); if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; } }
+  function previewMove(mv) {
+    const destination = nodePos[mv.to];
+    coach.destination(destination);
+    coach.ghosts([destination.clone().add(new THREE.Vector3(0, 0.32, 0))], { role: 'path', radius: 0.16, max: 1 });
+    if (mv.from !== undefined && mv.type !== 'jump') coach.path([nodePos[mv.from], destination]);
+    if (mv.type === 'jump') {
+      coach.path([nodePos[mv.from], nodePos[mv.over], destination]);
+      coach.danger(nodePos[mv.over]);
+    }
+    const threatened = new Set(legalMoves(state, 'T').filter((move) => move.type === 'jump').map((move) => move.over));
+    for (const node of threatened) if (mv.type !== 'jump' || node !== mv.over) coach.danger(nodePos[node], { radius: 0.34 });
+    if (state.turn === 'G') {
+      const next = applyMove(state, mv);
+      const beforeMoves = legalMoves(state, 'T');
+      const afterMoves = legalMoves(next, 'T');
+      next.cells.forEach((kind, node) => {
+        if (kind !== 'T' || afterMoves.some((move) => move.from === node) || !beforeMoves.some((move) => move.from === node)) return;
+        coach.danger(nodePos[node], { radius: 0.48 });
+        coach.path([destination, nodePos[node]]);
+      });
+    }
+  }
   function showHint() {
     if (busy || state.winner || !controls(state.turn)) return;
     const mv = bestMove(state, 3); if (!mv) return;
     clearHint();
     let txt;
-    if (mv.type === 'place') { txt = 'Place a goat on the glowing point — it tightens your wall and starves the tigers of room.'; addHintRing(mv.to, hexInt(T.accent)); }
-    else if (mv.type === 'jump') { txt = 'Jump this tiger over the goat into the glowing point — that captures a goat.'; addHintRing(mv.from, 0xffffff); addHintRing(mv.to, hexInt(T.accent)); }
-    else { txt = state.turn === 'T' ? 'Move this tiger to the glowing point to stay free and threaten a jump.' : 'Slide this goat to the glowing point to close the net around a tiger.'; addHintRing(mv.from, 0xffffff); addHintRing(mv.to, hexInt(T.accent)); }
+    if (mv.type === 'place') txt = 'Place a goat on the glowing point — it tightens your wall and starves the tigers of room.';
+    else if (mv.type === 'jump') txt = 'Jump this tiger over the goat into the glowing point — that captures a goat.';
+    else txt = state.turn === 'T' ? 'Move this tiger to the glowing point to stay free and threaten a jump.' : 'Slide this goat to the glowing point to close the net around a tiger.';
+    previewMove(mv);
     const h = $('#hint'); if (h) { h.textContent = '💡 ' + txt; h.classList.add('show'); }
     hintTimer = setTimeout(clearHint, 5200);
   }
@@ -432,7 +456,7 @@ async function main() {
     selRing.rotation.z += 0.03;
     const t = performance.now() * 0.004;
     for (const mk of marks) mk.position.y = 0.06 + Math.sin(t + mk.position.x) * 0.03;
-    for (const r of hintRings) { r.rotation.z += 0.05; r.scale.setScalar(1 + Math.sin(t * 1.6) * 0.13); }
+    coach.update();
     grand.update();
     composer.render();
     requestAnimationFrame(frame);
@@ -454,7 +478,10 @@ async function main() {
   settingsApi = initSettings({
     id: 'ah',
     accent: T.accent,
-    onChange: (settings) => applySettings(settings, { bloomPass: bloom, grand, audio }),
+    onChange: (settings) => {
+      applySettings(settings, { bloomPass: bloom, grand, audio });
+      coach.setPreferences(settings);
+    },
   });
   save = initSave({
     id: 'ah',
@@ -479,7 +506,7 @@ async function main() {
       return { winner: state.winner, captured: state.goatsCaptured };
     },
     rendererInfo: () => renderer.info.render,
-    settingsInfo: () => ({ ...settingsApi.get(), bloomEnabled: bloom.enabled, bloomStrength: bloom.strength, grand: grand.info() }),
+    settingsInfo: () => ({ ...settingsApi.get(), bloomEnabled: bloom.enabled, bloomStrength: bloom.strength, grand: grand.info(), coach: coach.info() }),
   };
 
   playOpening({
