@@ -15,6 +15,7 @@ import { createGrandEffects, playOpening } from './grand.js';
 import { initSettings, applySettings } from './settings.js';
 import { initSave } from './save.js';
 import { createCoachOverlay } from './coach3d.js';
+import { initLearn } from './learn.js';
 import * as audio from './audio.js';
 
 const $ = (s) => document.querySelector(s);
@@ -52,7 +53,8 @@ async function main() {
   // ---------------------------------------------------------------- state
   let state = newGame();
   let busy = true, selected = null, targets = [];
-  let settingsApi = null, save = null;
+  let settingsApi = null, save = null, learn = null;
+  let learning = false, lessonMove = null;
 
   // ---------------------------------------------------------------- three
   const MOBILE = matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 760;
@@ -224,25 +226,32 @@ async function main() {
   }
 
   function onTap(e) {
-    if (busy || state.winner || !controls(state.turn)) return;
+    if (busy || state.winner || (!learning && !controls(state.turn))) return;
     const node = pickNode(e); if (node === null) return;
+    if (learning && !lessonMove) return;
     clearHint();
     audio.unlock(worldId); 
     const side = state.turn;
     // placement: goats tap an empty node to place
     if (side === 'G' && state.phase === 'placement') {
-      if (state.cells[node] === null) commit({ type: 'place', to: node });
+      const move = { type: 'place', to: node };
+      if (state.cells[node] === null && lessonAllows(move)) commit(move);
       return;
     }
     // movement: select own piece, then a destination
     if (state.cells[node] === side) {
+      if (learning && lessonMove.from !== node) return;
       selected = node; targets = movesFrom(state, node); showTargets(); return;
     }
     if (selected !== null) {
       const mv = targets.find((m) => m.to === node);
-      if (mv) { clearTargets(); commit(mv); }
+      if (mv && lessonAllows(mv)) { clearTargets(); commit(mv); }
     }
   }
+
+  const sameMove = (a, b) => !!a && !!b && a.type === b.type && a.to === b.to
+    && (a.from ?? null) === (b.from ?? null) && (a.over ?? null) === (b.over ?? null);
+  const lessonAllows = (move) => !learning || sameMove(move, lessonMove);
 
   function showTargets() {
     clearTargets();
@@ -256,20 +265,22 @@ async function main() {
 
   // ---------------------------------------------------------------- commit + animate
   async function commit(move) {
-    if (busy) return; busy = true; selected = null; clearTargets(); clearHint(); updateUndo();
-    const prev = state; save.record(); state = applyMove(prev, move);
+    if (busy || !lessonAllows(move)) return; busy = true; selected = null; clearTargets(); clearHint(); updateUndo();
+    const prev = state; if (!learning) save.record(); state = applyMove(prev, move);
     await animate(prev, move, state.event);
     updateHud();
     // teaching reveals
-    if (state.event && state.event.captured) {
+    if (!learning && state.event && state.event.captured) {
       await reveal('capture', rand(world.teachings.tigerCapture));
-    } else if (trapMoment(prev, state)) {
+    } else if (!learning && trapMoment(prev, state)) {
       await reveal('trap', rand(world.teachings.goatBlock));
     }
-    save.persist();
-    if (state.winner) { await onWin(); busy = false; return; }
+    if (!learning) save.persist();
+    learn?.notifyMove(move);
+    if (state.winner) { if (!learning) await onWin(); busy = false; updateUndo(); return; }
     busy = false;
-    loop();
+    updateUndo();
+    if (!learning) loop();
   }
 
   // detect the "goats close in" moment: tiger mobility just dropped to a low ebb
@@ -319,7 +330,7 @@ async function main() {
 
   // ---------------------------------------------------------------- AI / turn loop
   async function loop() {
-    if (state.winner || busy) return;
+    if (learning || state.winner || busy) return;
     if (controls(state.turn)) { hintTurn(); return; }         // human — wait for tap
     // AI side
     busy = true; updateUndo(); $('#thinking').classList.add('show');
@@ -393,7 +404,7 @@ async function main() {
     }
   }
   function showHint() {
-    if (busy || state.winner || !controls(state.turn)) return;
+    if (learning || busy || state.winner || !controls(state.turn)) return;
     const mv = bestMove(state, 3); if (!mv) return;
     clearHint();
     let txt;
@@ -421,7 +432,7 @@ async function main() {
     updateUndo();
   }
 
-  function restoreState(saved) {
+  function applyStateVisual(saved) {
     busy = true; selected = null; clearTargets(); clearHint(); updateUndo();
     for (const mesh of pieceMeshes.values()) scene.remove(mesh);
     pieceMeshes.clear();
@@ -433,17 +444,23 @@ async function main() {
     $('#thinking').classList.remove('show');
     busy = false;
     updateHud();
-    loop();
     updateUndo();
+  }
+
+  function restoreState(saved) {
+    applyStateVisual(saved);
+    if (!learning) loop();
   }
 
   function updateUndo() {
     const button = $('#undoBtn');
-    if (button) button.disabled = !(save && !busy && !state.winner && controls(state.turn) && save.canUndo());
+    if (button) button.disabled = !(save && !learning && !busy && !state.winner && controls(state.turn) && save.canUndo());
+    const learnButton = $('#tbg-learn-btn');
+    if (learnButton) learnButton.disabled = busy && !learning;
   }
 
   function doUndo() {
-    if (busy || state.winner || !controls(state.turn) || !save?.canUndo()) return;
+    if (learning || busy || state.winner || !controls(state.turn) || !save?.canUndo()) return;
     audio.sfx('step');
     save.undo();
     updateUndo();
@@ -490,10 +507,129 @@ async function main() {
     isMyTurn: (saved) => controls(saved.turn),
   });
 
+  function lessonState(moves = []) {
+    let next = newGame();
+    for (const wanted of moves) {
+      const move = legalMoves(next).find((candidate) => sameMove(candidate, wanted));
+      if (!move) throw new Error(`Invalid Aadu Huli lesson move: ${JSON.stringify(wanted)}`);
+      next = applyMove(next, move);
+    }
+    return next;
+  }
+  const captureReady = lessonState([{ type: 'place', to: 1 }]);
+  const captureDone = lessonState([
+    { type: 'place', to: 1 },
+    { type: 'jump', from: 0, to: 3, over: 1 },
+  ]);
+  const wallMoves = [
+    { type: 'place', to: 4 }, { type: 'move', from: 20, to: 14 },
+    { type: 'place', to: 10 }, { type: 'move', from: 14, to: 13 },
+    { type: 'place', to: 11 }, { type: 'move', from: 13, to: 12 },
+    { type: 'place', to: 6 }, { type: 'move', from: 12, to: 8 },
+    { type: 'place', to: 9 }, { type: 'move', from: 0, to: 1 },
+    { type: 'place', to: 12 }, { type: 'move', from: 1, to: 3 },
+    { type: 'place', to: 5 }, { type: 'move', from: 3, to: 7 },
+    { type: 'place', to: 17 }, { type: 'move', from: 7, to: 3 },
+  ];
+  const wallReady = lessonState(wallMoves);
+  const wallDone = lessonState([...wallMoves, { type: 'place', to: 16 }]);
+  const ghostNode = (node) => nodePos[node].clone().add(new THREE.Vector3(0, 0.32, 0));
+  const lessonSteps = [
+    {
+      en: 'The flock enters',
+      text: 'Goats enter one by one. Place them on intersections to take space away from the three tigers.',
+      position: lessonState(),
+      expectedMove: (move) => sameMove(move, { type: 'place', to: 4 }),
+      highlight: ({ coach: c }) => {
+        lessonMove = { type: 'place', to: 4 };
+        c.destination(nodePos[4]);
+        c.ghosts([ghostNode(4)], { role: 'path', radius: 0.16, max: 1 });
+      },
+    },
+    {
+      en: 'The tiger’s leap',
+      text: 'A tiger captures by leaping over one goat into the empty point beyond it.',
+      position: captureReady,
+      expectedMove: (move) => sameMove(move, { type: 'jump', from: 0, to: 3, over: 1 }),
+      highlight: ({ coach: c }) => {
+        lessonMove = { type: 'jump', from: 0, to: 3, over: 1 };
+        c.path([nodePos[0], nodePos[1], nodePos[3]]);
+        c.danger(nodePos[1]);
+        c.destination(nodePos[3]);
+        c.ghosts([ghostNode(3)], { role: 'path', radius: 0.16, max: 1 });
+      },
+    },
+    {
+      en: 'Protect every landing',
+      text: 'The jumped goat leaves the board. Tigers win after six such captures, so never leave an open landing point.',
+      position: captureDone,
+      highlight: ({ coach: c }) => {
+        lessonMove = null;
+        c.path([nodePos[0], nodePos[1], nodePos[3]]);
+        c.danger(nodePos[1]);
+        c.destination(nodePos[3]);
+      },
+    },
+    {
+      en: 'Close the final gap',
+      text: 'Strength is contained by removing space. Place this goat on the tiger’s final open neighbour.',
+      position: wallReady,
+      expectedMove: (move) => sameMove(move, { type: 'place', to: 16 }),
+      highlight: ({ coach: c }) => {
+        lessonMove = { type: 'place', to: 16 };
+        c.destination(nodePos[16]);
+        c.ghosts([ghostNode(16)], { role: 'path', radius: 0.16, max: 1 });
+        c.danger(nodePos[15], { radius: 0.48 });
+        c.path([nodePos[16], nodePos[15]]);
+      },
+    },
+    {
+      en: 'The united wall',
+      text: 'Now the tiger can neither step nor leap. Trap all three hunters, and the united flock wins.',
+      position: wallDone,
+      highlight: ({ coach: c }) => {
+        lessonMove = null;
+        c.destination(nodePos[16]);
+        c.danger(nodePos[15], { radius: 0.48 });
+        c.path([nodePos[15], nodePos[10], nodePos[6]]);
+        c.path([nodePos[15], nodePos[16], nodePos[17]]);
+      },
+    },
+  ];
+  learn = initLearn({
+    id: 'ah',
+    title: 'The Leap and the Wall',
+    accent: T.accent,
+    steps: lessonSteps,
+    hooks: {
+      applyState: applyStateVisual,
+      coach,
+      clearCoach: () => coach.clear(),
+      narrate: (text) => audio.narrate(text, world),
+      setLearning: (active) => {
+        learning = active;
+        lessonMove = null;
+        selected = null;
+        clearTargets();
+        clearHint();
+        $('#thinking').classList.remove('show');
+        if (active) $('#status').textContent = 'Guided lesson — follow the gold path';
+        updateUndo();
+      },
+      freshGame: () => {
+        save.clear();
+        applyStateVisual(newGame());
+        loop();
+      },
+    },
+  });
+  updateUndo();
+
   // ---------------------------------------------------------------- QA / debug hook
   window.__ah = {
     get state() { return state; },
     get busy() { return busy; },
+    get learning() { return learning; },
     world,
     legalMoves: () => legalMoves(state),
     play: (mv) => commit(mv),
