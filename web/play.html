@@ -58,6 +58,9 @@
     #hint.show { opacity: 1; }
     #hintBtn { font: inherit; color: #17210c; background: linear-gradient(180deg, #f2d777, #e8c24a); border: 0;
       border-radius: 11px; padding: .5rem .9rem; cursor: pointer; min-height: 44px; font-weight: 600; }
+    #undoBtn { font: inherit; color: #f2ecd6; background: rgba(255,255,255,.08); border: 1px solid rgba(242,236,214,.22);
+      border-radius: 11px; padding: .5rem .9rem; min-height: 44px; font-weight: 600; cursor: pointer; }
+    #undoBtn:disabled { opacity: .35; cursor: default; }
     #win { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center;
       background: radial-gradient(circle at 50% 43%, rgba(83,57,12,.38), rgba(6,10,4,.88) 62%);
       opacity: 0; pointer-events: none; transition: opacity .65s; }
@@ -130,6 +133,7 @@
     <div class="stat">Captured<b id="cap">0/6</b></div>
     <div class="stat">To place<b id="place">15</b></div>
     <button id="hintBtn">💡 Hint</button>
+    <button id="undoBtn" title="Take back your last move" disabled>↶ Undo</button>
   </div>
 
   <div id="hint"></div>

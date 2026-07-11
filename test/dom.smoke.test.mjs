@@ -12,7 +12,7 @@ const read = async (f) => readFile(fileURLToPath(new URL(`../web/${f}`, import.m
 test('play.html exposes every id the 3D renderer queries', async () => {
   const dom = new JSDOM(await read('play.html'));
   const d = dom.window.document;
-  for (const id of ['stage', 'title', 'kn', 'status', 'thinking', 'card', 'win', 'winTitle', 'winText', 'winAgain', 'cap', 'place', 'turnLabel', 'turnDot', 'phase', 'restart', 'hint', 'hintBtn']) {
+  for (const id of ['stage', 'title', 'kn', 'status', 'thinking', 'card', 'win', 'winTitle', 'winText', 'winAgain', 'cap', 'place', 'turnLabel', 'turnDot', 'phase', 'restart', 'hint', 'hintBtn', 'undoBtn']) {
     assert.ok(d.getElementById(id), `#${id} present in play.html`);
   }
   for (const sel of ['#card .kind', '#card .en', '#card .m']) {

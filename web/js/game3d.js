@@ -13,6 +13,7 @@ import { applyEnvironment, addContactShadow, applyRealistic, loadTexture, addTab
 import { initTutorial } from './tutorial.js';
 import { createGrandEffects, playOpening } from './grand.js';
 import { initSettings, applySettings } from './settings.js';
+import { initSave } from './save.js';
 import * as audio from './audio.js';
 
 const $ = (s) => document.querySelector(s);
@@ -50,7 +51,7 @@ async function main() {
   // ---------------------------------------------------------------- state
   let state = newGame();
   let busy = true, selected = null, targets = [];
-  let settingsApi = null;
+  let settingsApi = null, save = null;
 
   // ---------------------------------------------------------------- three
   const MOBILE = matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 760;
@@ -253,8 +254,8 @@ async function main() {
 
   // ---------------------------------------------------------------- commit + animate
   async function commit(move) {
-    if (busy) return; busy = true; selected = null; clearTargets(); clearHint();
-    const prev = state; state = applyMove(prev, move);
+    if (busy) return; busy = true; selected = null; clearTargets(); clearHint(); updateUndo();
+    const prev = state; save.record(); state = applyMove(prev, move);
     await animate(prev, move, state.event);
     updateHud();
     // teaching reveals
@@ -263,6 +264,7 @@ async function main() {
     } else if (trapMoment(prev, state)) {
       await reveal('trap', rand(world.teachings.goatBlock));
     }
+    save.persist();
     if (state.winner) { await onWin(); busy = false; return; }
     busy = false;
     loop();
@@ -318,15 +320,16 @@ async function main() {
     if (state.winner || busy) return;
     if (controls(state.turn)) { hintTurn(); return; }         // human — wait for tap
     // AI side
-    busy = true; $('#thinking').classList.add('show');
+    busy = true; updateUndo(); $('#thinking').classList.add('show');
     await wait(220);
     const mv = await Promise.resolve().then(() => bestMove(state, level));
     $('#thinking').classList.remove('show');
     if (!mv) { state = { ...state, turn: state.turn === 'G' ? 'T' : 'G' }; busy = false; return loop(); }
-    const prev = state; state = applyMove(prev, mv);
+    const prev = state; save.record(); state = applyMove(prev, mv);
     await animate(prev, mv, state.event); updateHud();
     if (state.event && state.event.captured) await reveal('capture', rand(world.teachings.tigerCapture));
     else if (trapMoment(prev, state)) await reveal('trap', rand(world.teachings.goatBlock));
+    save.persist();
     if (state.winner) { await onWin(); busy = false; return; }
     busy = false; loop();
   }
@@ -347,6 +350,8 @@ async function main() {
   }
 
   async function onWin() {
+    save?.clear();
+    updateUndo();
     const goatsWin = state.winner === 'G';
     const t = rand(goatsWin ? world.teachings.goatWin : world.teachings.tigerWin);
     audio.sfx(goatsWin ? 'win' : 'lose');
@@ -389,6 +394,35 @@ async function main() {
     $('#status').textContent = !you ? 'Thinking…'
       : state.turn === 'G' && state.phase === 'placement' ? 'Tap an empty point to place a goat'
       : `Tap a ${state.turn === 'T' ? world.sides.tiger.name : world.sides.goat.name} piece, then its destination`;
+    updateUndo();
+  }
+
+  function restoreState(saved) {
+    busy = true; selected = null; clearTargets(); clearHint(); updateUndo();
+    for (const mesh of pieceMeshes.values()) scene.remove(mesh);
+    pieceMeshes.clear();
+    state = { ...saved, board };
+    state.cells.forEach((kind, node) => { if (kind === 'T' || kind === 'G') spawn(kind, node); });
+    lastTigerMob = legalMoves(state, 'T').length;
+    card.classList.remove('show');
+    $('#win').classList.remove('show');
+    $('#thinking').classList.remove('show');
+    busy = false;
+    updateHud();
+    loop();
+    updateUndo();
+  }
+
+  function updateUndo() {
+    const button = $('#undoBtn');
+    if (button) button.disabled = !(save && !busy && !state.winner && controls(state.turn) && save.canUndo());
+  }
+
+  function doUndo() {
+    if (busy || state.winner || !controls(state.turn) || !save?.canUndo()) return;
+    audio.sfx('step');
+    save.undo();
+    updateUndo();
   }
 
   updateHud();
@@ -405,10 +439,11 @@ async function main() {
   })();
 
   // ---------------------------------------------------------------- controls wiring
-  $('#restart').addEventListener('click', () => { location.reload(); });
+  $('#restart').addEventListener('click', () => { save?.clear(); location.reload(); });
   addEventListener('pointerdown', () => audio.unlock(worldId), { once: true });
-  $('#winAgain')?.addEventListener('click', () => location.reload());
+  $('#winAgain')?.addEventListener('click', () => { save?.clear(); location.reload(); });
   $('#hintBtn')?.addEventListener('click', showHint);
+  $('#undoBtn')?.addEventListener('click', doUndo);
   initTutorial({ key: 'ah.tut.v1', title: 'How to play', accent: T.accent, steps: [
     { icon: '🐯', title: 'Aadu Huli', text: 'Three tigers hunt fifteen goats. You can play either side. The goats are weak alone but win by working together.' },
     { icon: '🐐', title: 'Goats place first', text: "On the goats' turn, tap an empty point to place a goat. All fifteen must be placed before any goat may move." },
@@ -420,6 +455,12 @@ async function main() {
     id: 'ah',
     accent: T.accent,
     onChange: (settings) => applySettings(settings, { bloomPass: bloom, grand, audio }),
+  });
+  save = initSave({
+    id: 'ah',
+    serialize: () => state,
+    restore: restoreState,
+    isMyTurn: (saved) => controls(saved.turn),
   });
 
   // ---------------------------------------------------------------- QA / debug hook
@@ -451,7 +492,8 @@ async function main() {
   }).finally(() => {
     document.body.classList.remove('cinematic-opening');
     busy = false;
-    loop();
+    if (!(save.hasSaved() && save.resume())) loop();
+    updateUndo();
   });
 }
 
