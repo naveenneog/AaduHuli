@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "ah.opening",
+  "game": "ah",
+  "world": "parampare",
+  "engine": {"version": "ah-engine-v1"},
+  "ruleset": {"id": "ah.base", "version": 1},
+  "rng": {"algorithm": "xoshiro128ss-v1", "seed": "ah-opening-v1"},
+  "titleKey": "The opening wall",
+  "briefKey": "The tigers have shifted. Continue building the goats' wall without leaving an open jump.",
+  "position": {
+    "kind": "actions",
+    "actions": [
+      {"side": "G", "action": {"type": "place", "to": 4}},
+      {"side": "T", "action": {"type": "move", "from": 20, "to": 14}},
+      {"side": "G", "action": {"type": "place", "to": 10}},
+      {"side": "T", "action": {"type": "move", "from": 14, "to": 13}}
+    ]
+  },
+  "goal": {"type": "surviveActions", "side": "G", "actions": 6},
+  "constraints": {"maxActions": 8, "allowUndo": true},
+  "hintKeys": [
+    "Protect every empty landing point before extending the wall."
+  ],
+  "solution": [],
+  "par": 6,
+  "provenance": {
+    "kind": "interpretive",
+    "note": "Original teaching scenario built from the documented base rules."
+  }
+}

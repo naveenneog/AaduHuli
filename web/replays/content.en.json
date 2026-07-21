@@ -1,0 +1,7 @@
+{
+  "ah.replay.goat.place": "A goat entered at point {to}.",
+  "ah.replay.goat.move": "A goat moved from point {from} to {to}.",
+  "ah.replay.tiger.move": "A tiger moved from point {from} to {to}.",
+  "ah.replay.tiger.capture": "A tiger captured a goat — capture {captured} of {goal}.",
+  "ah.replay.turn.pass": "No legal move was available, so the turn passed."
+}

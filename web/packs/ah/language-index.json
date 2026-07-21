@@ -1,0 +1,122 @@
+{
+  "format": "tbg-language-index",
+  "schema": 1,
+  "game": "ah",
+  "defaultLanguage": "en",
+  "coreLanguages": [
+    "kn",
+    "en"
+  ],
+  "packs": [
+    {
+      "language": "hi",
+      "component": "text",
+      "version": "1.8.0-alpha.1",
+      "contentVersion": 1,
+      "manifestPath": "packs/ah/hi/1/text.manifest.json",
+      "manifestBytes": 1445,
+      "manifestSha256": "10994f6e93010e2e2f3b414200d2e78e826f5f83afffff686166fd6b0f6a7fa6",
+      "packBytes": 42877,
+      "packSha256": "a017601fdb66c82c893bda49c7d0934c3e9240110a3d385b39b07918ff37bc5a"
+    },
+    {
+      "language": "hi",
+      "component": "voice",
+      "version": "1.8.0-alpha.1",
+      "contentVersion": 1,
+      "manifestPath": "packs/ah/hi/1/voice.manifest.json",
+      "manifestBytes": 23118,
+      "manifestSha256": "a2160e7f30603391684512b731c8abc9a0e77f18abe44f7ebe2fdd15df3427e3",
+      "packBytes": 1901353,
+      "packSha256": "3a924f49861e732b108f43c8088b8f4d76b5dbf57ef2d4dd007442ac18150d89"
+    },
+    {
+      "language": "ml",
+      "component": "text",
+      "version": "1.8.0-alpha.1",
+      "contentVersion": 1,
+      "manifestPath": "packs/ah/ml/1/text.manifest.json",
+      "manifestBytes": 1445,
+      "manifestSha256": "cd4b0d10c52f9ff21cf3be29d383381d6a6d8c6097e2d22278a1940d2a8bbc42",
+      "packBytes": 49579,
+      "packSha256": "62eec9f2d9bc9bfff183196e02dadadfabfe162c2b53e8b6ca3d219b0c6d6399"
+    },
+    {
+      "language": "ml",
+      "component": "voice",
+      "version": "1.8.0-alpha.1",
+      "contentVersion": 1,
+      "manifestPath": "packs/ah/ml/1/voice.manifest.json",
+      "manifestBytes": 23193,
+      "manifestSha256": "e70d34481cf673bdaeea0c88609f35fb3756902030eacac4a2ad63be773d3b7b",
+      "packBytes": 1579136,
+      "packSha256": "a3425a4500f6affa5fcbc4a7b43562aae9139ed26fd66b6c6301bd26c6ff55d0"
+    },
+    {
+      "language": "mr",
+      "component": "text",
+      "version": "1.8.0-alpha.1",
+      "contentVersion": 1,
+      "manifestPath": "packs/ah/mr/1/text.manifest.json",
+      "manifestBytes": 1445,
+      "manifestSha256": "8d1b3ef78f5adf409423974a61b136be1830d07331d6d9e63914051733168c50",
+      "packBytes": 43336,
+      "packSha256": "2c56cd20c17c1cbf460ef089e00dad7dd65f91668df3d19e704d31faa4afa8c8"
+    },
+    {
+      "language": "mr",
+      "component": "voice",
+      "version": "1.8.0-alpha.1",
+      "contentVersion": 1,
+      "manifestPath": "packs/ah/mr/1/voice.manifest.json",
+      "manifestBytes": 23166,
+      "manifestSha256": "467ee766b3a0bab9673381cf3489f4390fb4f5937a0686ea41a6cf9b9f6aa9a0",
+      "packBytes": 1927912,
+      "packSha256": "e585137bf1b8ae5da992a9c6ae91598d30c841f8cae69adf1b9ce7ab620eaf3a"
+    },
+    {
+      "language": "ta",
+      "component": "text",
+      "version": "1.8.0-alpha.1",
+      "contentVersion": 1,
+      "manifestPath": "packs/ah/ta/1/text.manifest.json",
+      "manifestBytes": 1445,
+      "manifestSha256": "9d7b0361e1b7b2598a8abe7b04d4337afc2adbd33e862c289309fed8483c17f3",
+      "packBytes": 51835,
+      "packSha256": "7142a969f9f3536bd1012f740276b956affb3255511c0fcf66031a2e6d933156"
+    },
+    {
+      "language": "ta",
+      "component": "voice",
+      "version": "1.8.0-alpha.1",
+      "contentVersion": 1,
+      "manifestPath": "packs/ah/ta/1/voice.manifest.json",
+      "manifestBytes": 23207,
+      "manifestSha256": "e7fac310cac900156009c153026d3cd5ea08bf2e5c932972d56ee9bd96360178",
+      "packBytes": 1869377,
+      "packSha256": "4a3984cd8467e3faa0f440ff5b064147f41f1abd4ed2a575961509699976a811"
+    },
+    {
+      "language": "te",
+      "component": "text",
+      "version": "1.8.0-alpha.1",
+      "contentVersion": 1,
+      "manifestPath": "packs/ah/te/1/text.manifest.json",
+      "manifestBytes": 1445,
+      "manifestSha256": "3e577f92e892999ee02998871031316e4efc9c636dd9948dc3726044f25c2d6c",
+      "packBytes": 45225,
+      "packSha256": "005a8954419b2084242a3f774ba3d9e7466e639eaa62b0c970fe6ca7147f2da6"
+    },
+    {
+      "language": "te",
+      "component": "voice",
+      "version": "1.8.0-alpha.1",
+      "contentVersion": 1,
+      "manifestPath": "packs/ah/te/1/voice.manifest.json",
+      "manifestBytes": 23148,
+      "manifestSha256": "5b2bbd49e884c82ab67b79e5867db4999d8041e7cbe5584a2226f5fcec49ddb6",
+      "packBytes": 1646840,
+      "packSha256": "e9f98656fdfaa7e8619837740bcddd0929c7b8e29b1f68283fede264a3f4b8a7"
+    }
+  ]
+}

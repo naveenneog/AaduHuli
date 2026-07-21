@@ -1,0 +1,511 @@
+{
+  "format": "tbg-language-pack",
+  "schema": 1,
+  "game": "ah",
+  "language": "hi",
+  "version": "1.8.0-alpha.1",
+  "contentVersion": 1,
+  "component": "voice",
+  "fallbackLanguage": null,
+  "bytes": 1901353,
+  "sha256": "3a924f49861e732b108f43c8088b8f4d76b5dbf57ef2d4dd007442ac18150d89",
+  "files": [
+    {
+      "path": "packs/ah/hi/1/voices.json",
+      "role": "voice-manifest",
+      "mediaType": "application/json",
+      "bytes": 9368,
+      "sha256": "67a92c1ccc7035ff2021b3cdd5a108f09079e7dc0da5a3afb2351fe18cf687ca"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.aranya.e50e16bfb67c4811fbf9790dc3baaefb31e98ea9164f4d4daff33b8633d123cf.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 26042,
+      "sha256": "c1a4518a9fd1bb91b6ad42cd07ec76715178c02bd8b09440882d5f83a8745c0d",
+      "contentId": "voice.aranya.e50e16bfb67c4811fbf9790dc3baaefb31e98ea9164f4d4daff33b8633d123cf",
+      "durationMs": 7440,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.aranya.647952589307b299fb850121f27af6497fa8204f1fb67f28855a48dce13528ec.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 41200,
+      "sha256": "1d720da30759cb1d82170df7e419770591f48388c57b675882c1e9592221ad69",
+      "contentId": "voice.aranya.647952589307b299fb850121f27af6497fa8204f1fb67f28855a48dce13528ec",
+      "durationMs": 11880,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.aranya.75e4fdee70fc6c4740f933dae66b6ede96cc18f1268ea3a9443e5242e259b7a4.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 48098,
+      "sha256": "829384bbd2f6eb4c3e8ca759df8860bbad8261411dca301bc965eabc48df5207",
+      "contentId": "voice.aranya.75e4fdee70fc6c4740f933dae66b6ede96cc18f1268ea3a9443e5242e259b7a4",
+      "durationMs": 13176,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.aranya.5d505393e6050d52865b784c7a113e90e937c9bd9096f88b287fe8a12dc41699.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 35830,
+      "sha256": "71de1f2178476fa0e9188d74227d8ff028d1d123ea9997493f6f457630812548",
+      "contentId": "voice.aranya.5d505393e6050d52865b784c7a113e90e937c9bd9096f88b287fe8a12dc41699",
+      "durationMs": 9936,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.aranya.c6a77b56e5d52a92f88efa4470f07e38352cac99e0b73caec0166fd69b54b0b9.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 30077,
+      "sha256": "59d7fc6b7a849464ec6d88d65bf96dcaf87a7f806d2edf9ba75d6bedf4aaa685",
+      "contentId": "voice.aranya.c6a77b56e5d52a92f88efa4470f07e38352cac99e0b73caec0166fd69b54b0b9",
+      "durationMs": 8976,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.aranya.43eceebd52806c76a3141ac9b97b25ba489c3c9046af78d701a0903f87caed0a.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 38231,
+      "sha256": "4e9237561199a861d2c26bc4b212ea9bf47fcc50617d85c765031160cfa32a9f",
+      "contentId": "voice.aranya.43eceebd52806c76a3141ac9b97b25ba489c3c9046af78d701a0903f87caed0a",
+      "durationMs": 10656,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.aranya.8db7ecb240e23a980d18f0a72d0f8ab77653167643995cebd156d6cffef220e0.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 41477,
+      "sha256": "0929b9f2553c972278264fb7198621049ea5393ec4ccba7f56ef59915f89e49a",
+      "contentId": "voice.aranya.8db7ecb240e23a980d18f0a72d0f8ab77653167643995cebd156d6cffef220e0",
+      "durationMs": 11904,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.aranya.8bb7061e91215187768d3293e8ef16a1b4faa31b63e93a4faa035c5b420db32e.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 40330,
+      "sha256": "6c3e53622dc2e33a2112f914a62b7e0f9dca2e2e5a5350396c0c6886217cbfce",
+      "contentId": "voice.aranya.8bb7061e91215187768d3293e8ef16a1b4faa31b63e93a4faa035c5b420db32e",
+      "durationMs": 11400,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.aranya.b07566f72cb5fbf991892b4956b7e88de6ab3e49bcdc36bc9ec32d48849c5bcf.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 28636,
+      "sha256": "c5ce174cf426271427e75f478b89c2eaef333ff05d503c1d292b7262629ce093",
+      "contentId": "voice.aranya.b07566f72cb5fbf991892b4956b7e88de6ab3e49bcdc36bc9ec32d48849c5bcf",
+      "durationMs": 8400,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.aranya.ad91d84e6263218840806fbd1de83af53efc546f5c090515bce523e7bc95ec54.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 30049,
+      "sha256": "5ca3c16a23fe7451e2be67f7df34d397358af1733f09eba2c74356db1230ccfd",
+      "contentId": "voice.aranya.ad91d84e6263218840806fbd1de83af53efc546f5c090515bce523e7bc95ec54",
+      "durationMs": 8760,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.aranya.9f80c0453f150337f2ee136c8d97c6e99f245b504ecf603bae3458454fc86cfd.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 46629,
+      "sha256": "79f7b2800bc41ecce1de3359ce6448a2105999aa22cd3ed83e036f55047e0a06",
+      "contentId": "voice.aranya.9f80c0453f150337f2ee136c8d97c6e99f245b504ecf603bae3458454fc86cfd",
+      "durationMs": 13440,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.panchatantra.a0564cc80d05ff2c09425fff76f39b25e3701171dde03180a0de4767869acf4e.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 28697,
+      "sha256": "ca29f17cfb1847f0c181e9dbcd4c6f02b8121f50164a33c0e87ef484044ab56e",
+      "contentId": "voice.panchatantra.a0564cc80d05ff2c09425fff76f39b25e3701171dde03180a0de4767869acf4e",
+      "durationMs": 8088,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.panchatantra.0fc11de9c5f20689e796f0a082e21b7e2972da69ddb41411d2d76f0206bbe08f.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 45920,
+      "sha256": "8cee6100e8e4001dcc0af9f888891bf1db7244b443c2f40fbe08e5806589ddba",
+      "contentId": "voice.panchatantra.0fc11de9c5f20689e796f0a082e21b7e2972da69ddb41411d2d76f0206bbe08f",
+      "durationMs": 13224,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.panchatantra.4e80da17e52358fcd8c725505c3540b55f030256a5f06a38eb992b4e8356aaaa.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 37838,
+      "sha256": "b688111abb2fe16a640518be0d710b8824b210dd95425b44c1e057234e4bf126",
+      "contentId": "voice.panchatantra.4e80da17e52358fcd8c725505c3540b55f030256a5f06a38eb992b4e8356aaaa",
+      "durationMs": 10488,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.panchatantra.bcf03b82892818551c0b21da192046c98a1264172b1fe9e547e711f4c5a846a0.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 41419,
+      "sha256": "46414ed77b8ce651484ddeb9594e7c2889760456a39ce33b9176e1b58090836f",
+      "contentId": "voice.panchatantra.bcf03b82892818551c0b21da192046c98a1264172b1fe9e547e711f4c5a846a0",
+      "durationMs": 11640,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.panchatantra.8e5afc05bbdc4db0e05428b9dd57a995fde46f1f715ade04b807139021117958.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 32084,
+      "sha256": "edb60a38c05a619cbcd65b65541a22fc44074f00ab30598d965393dc4558a390",
+      "contentId": "voice.panchatantra.8e5afc05bbdc4db0e05428b9dd57a995fde46f1f715ade04b807139021117958",
+      "durationMs": 9312,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.panchatantra.830cf203088b4112cb40b506cd602b860a1f25e2a5691c43ddae4579148f2818.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 37680,
+      "sha256": "ecadcdb756ac24faf2b208bddaf0584977759c6bca7679713f609ba2b99bf95f",
+      "contentId": "voice.panchatantra.830cf203088b4112cb40b506cd602b860a1f25e2a5691c43ddae4579148f2818",
+      "durationMs": 10800,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.panchatantra.ccefc248de8875b3a776813cd22b67935693e60b8a8bca0c354abe1854e59ab3.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 44800,
+      "sha256": "e1469191ea023e7b011200018d043da59d94f36b5f1514359751cf1c91047123",
+      "contentId": "voice.panchatantra.ccefc248de8875b3a776813cd22b67935693e60b8a8bca0c354abe1854e59ab3",
+      "durationMs": 12744,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.panchatantra.af3d982ffa18037685afb959572871002f391a11ab530bb85d01373db982273a.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 30610,
+      "sha256": "bc8919baeb4d7a567a58b57d34256cc26ffddfc1927046ee9b89bfd91af2adb1",
+      "contentId": "voice.panchatantra.af3d982ffa18037685afb959572871002f391a11ab530bb85d01373db982273a",
+      "durationMs": 8808,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.panchatantra.36eb5d597958085798029e6834b87d6651f86fa4703ebd9f4755b01c845bac76.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 41392,
+      "sha256": "2cc537ae88d6b56bc4e17b880cd6065ff7675fef76c5c0780fcb4430074d2168",
+      "contentId": "voice.panchatantra.36eb5d597958085798029e6834b87d6651f86fa4703ebd9f4755b01c845bac76",
+      "durationMs": 11736,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.panchatantra.49ec55a82a0c51d3d3ed01d5e358ba3dc82fdbdf37cf1e384d05ea0fc33d7c31.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 41161,
+      "sha256": "32bdfc8f9843d635c437a0122759694e67dd87dae96a08bbacb5c13c13c5ad8e",
+      "contentId": "voice.panchatantra.49ec55a82a0c51d3d3ed01d5e358ba3dc82fdbdf37cf1e384d05ea0fc33d7c31",
+      "durationMs": 11904,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.panchatantra.d7cdd61ed91c7caeeb0b4fac386af286990ead53ab8ed9c8605d66fa7a57bd7c.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 50777,
+      "sha256": "341b14c5f8097f531af680ba5c4790c1e2e9a3390cb4010004d5115400bbb8c7",
+      "contentId": "voice.panchatantra.d7cdd61ed91c7caeeb0b4fac386af286990ead53ab8ed9c8605d66fa7a57bd7c",
+      "durationMs": 14856,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.parampare.e50e16bfb67c4811fbf9790dc3baaefb31e98ea9164f4d4daff33b8633d123cf.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 26042,
+      "sha256": "3e01e6a8149aab208a4502e9d34879750d9defcd9b1c76171facadd12f12a36a",
+      "contentId": "voice.parampare.e50e16bfb67c4811fbf9790dc3baaefb31e98ea9164f4d4daff33b8633d123cf",
+      "durationMs": 7440,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.parampare.fb0977c513391a30b5fe198525b998cf6a453b27c210acbfbd0f5d8a2aad035c.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 64116,
+      "sha256": "3c57e34cca8bf0ca2ae7e7dc86c5168aa14f0b76f77a5fcd12ad3d83ef8aafff",
+      "contentId": "voice.parampare.fb0977c513391a30b5fe198525b998cf6a453b27c210acbfbd0f5d8a2aad035c",
+      "durationMs": 17952,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.parampare.c5fa8e2060a6cdd03d3ae8eddb53e89e73179fb7e37fc74ffc264957cf09a276.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 40231,
+      "sha256": "1cb8ffca5d5c31584cde7960943baf235bf4747ffca554e3e2298b6f9525dc17",
+      "contentId": "voice.parampare.c5fa8e2060a6cdd03d3ae8eddb53e89e73179fb7e37fc74ffc264957cf09a276",
+      "durationMs": 10992,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.parampare.5d505393e6050d52865b784c7a113e90e937c9bd9096f88b287fe8a12dc41699.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 35929,
+      "sha256": "f2d1baf74344455deafe319f5aee62da435833b47484b3d0071586a23733b1d8",
+      "contentId": "voice.parampare.5d505393e6050d52865b784c7a113e90e937c9bd9096f88b287fe8a12dc41699",
+      "durationMs": 9984,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.parampare.c6a77b56e5d52a92f88efa4470f07e38352cac99e0b73caec0166fd69b54b0b9.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 31946,
+      "sha256": "c5c307f7871b68e422a5a12e33468d8264bf170c44dc9d99eb505465d72851fc",
+      "contentId": "voice.parampare.c6a77b56e5d52a92f88efa4470f07e38352cac99e0b73caec0166fd69b54b0b9",
+      "durationMs": 9336,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.parampare.43eceebd52806c76a3141ac9b97b25ba489c3c9046af78d701a0903f87caed0a.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 38231,
+      "sha256": "cc9e72c2e15b47f4f247b90f3c828021411789cb0f0f9269d4447131d1badbcd",
+      "contentId": "voice.parampare.43eceebd52806c76a3141ac9b97b25ba489c3c9046af78d701a0903f87caed0a",
+      "durationMs": 10656,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.parampare.8db7ecb240e23a980d18f0a72d0f8ab77653167643995cebd156d6cffef220e0.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 43378,
+      "sha256": "86c270535edd4e792107d6eb11bcef42f945db0c727cb2582dbef7f481c1d013",
+      "contentId": "voice.parampare.8db7ecb240e23a980d18f0a72d0f8ab77653167643995cebd156d6cffef220e0",
+      "durationMs": 12384,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.parampare.8bb7061e91215187768d3293e8ef16a1b4faa31b63e93a4faa035c5b420db32e.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 36701,
+      "sha256": "dff200c506d9fa0dd285850a51f609337139ab0154311e26f443998a0ef1f2f2",
+      "contentId": "voice.parampare.8bb7061e91215187768d3293e8ef16a1b4faa31b63e93a4faa035c5b420db32e",
+      "durationMs": 10344,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.parampare.b07566f72cb5fbf991892b4956b7e88de6ab3e49bcdc36bc9ec32d48849c5bcf.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 27605,
+      "sha256": "2d2a189ecb2087f2aae9844e744cd822336a2a2eb6c202c0410d7541204742ce",
+      "contentId": "voice.parampare.b07566f72cb5fbf991892b4956b7e88de6ab3e49bcdc36bc9ec32d48849c5bcf",
+      "durationMs": 8160,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.parampare.ad91d84e6263218840806fbd1de83af53efc546f5c090515bce523e7bc95ec54.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 30691,
+      "sha256": "63dda848940844ec476267f73968be27f169f2fdb865f88f0b943197bfdfada4",
+      "contentId": "voice.parampare.ad91d84e6263218840806fbd1de83af53efc546f5c090515bce523e7bc95ec54",
+      "durationMs": 8928,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.parampare.9f80c0453f150337f2ee136c8d97c6e99f245b504ecf603bae3458454fc86cfd.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 45650,
+      "sha256": "0bfeac2812145dd1b8e32b9941dc300ebd6daa25324812604107b4856f6d9a7b",
+      "contentId": "voice.parampare.9f80c0453f150337f2ee136c8d97c6e99f245b504ecf603bae3458454fc86cfd",
+      "durationMs": 13152,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.sahakara.d05645de494c88825ba506d994df7f3c4e08ae23df7d84fbb065725d7ba09e81.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 41524,
+      "sha256": "aa5d0433be4bc9c55d191b8d8c0c4c5ee0a91506ecc808cd0c1c9f66f0ff68d4",
+      "contentId": "voice.sahakara.d05645de494c88825ba506d994df7f3c4e08ae23df7d84fbb065725d7ba09e81",
+      "durationMs": 11688,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.sahakara.2d29cd0fe34dc66c4f2346a3412f9a2c8ec7b5560a3445bb2c49c401105c6122.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 54930,
+      "sha256": "15c42e8f359350d443e40ae3e943e624c7d9431765fa184d7e9e60caa441526d",
+      "contentId": "voice.sahakara.2d29cd0fe34dc66c4f2346a3412f9a2c8ec7b5560a3445bb2c49c401105c6122",
+      "durationMs": 15312,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.sahakara.a23e4608c855408a60d2294daf1aa00b217cac697880518c622f509eaf8f6105.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 47803,
+      "sha256": "5b79ac493e1eebc41c5e71d8a08c71c7b14516a43b77ad26512be0e60335d5a9",
+      "contentId": "voice.sahakara.a23e4608c855408a60d2294daf1aa00b217cac697880518c622f509eaf8f6105",
+      "durationMs": 13680,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.sahakara.b11d7894da0294e7b33242f28866a19b4e28fd288163d0d6766a60034c904119.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 40839,
+      "sha256": "ba9e754d4f28c191f4ade37d8efb5a754c5f1fe2042f99d2294b4d3cae127ff8",
+      "contentId": "voice.sahakara.b11d7894da0294e7b33242f28866a19b4e28fd288163d0d6766a60034c904119",
+      "durationMs": 11784,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.sahakara.ff575fd66d37e28d0c6d010fb004448d2364603cafb88e8eb08edb894b52f8a4.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 30425,
+      "sha256": "f580c076ef5dfe31170f3598d9d75245c625e402f7f6dd452dd56ec7169e2732",
+      "contentId": "voice.sahakara.ff575fd66d37e28d0c6d010fb004448d2364603cafb88e8eb08edb894b52f8a4",
+      "durationMs": 8880,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.sahakara.2b0c1eaaf62277a6ae44576176eb0339c89a7383c452a8057fa3459419b508a0.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 38731,
+      "sha256": "20f5ec66ed4ae2b7ae14fed59863eebfe83632c052bd05296d964ccb25821a64",
+      "contentId": "voice.sahakara.2b0c1eaaf62277a6ae44576176eb0339c89a7383c452a8057fa3459419b508a0",
+      "durationMs": 11160,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.sahakara.ce2344b7c0c485633d1c9b46236ea96af94472ec952ca8acfce68ff660a462e3.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 46453,
+      "sha256": "8c02e02e7a2ea55bfb547e65da7f99fe347c8f5a3ed5f5c0e1d4ed2093889f74",
+      "contentId": "voice.sahakara.ce2344b7c0c485633d1c9b46236ea96af94472ec952ca8acfce68ff660a462e3",
+      "durationMs": 12552,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.sahakara.3c915537906e953a5b3c2520b9550ef3e12e175bcaef9b7f82c2cbab4898691e.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 44111,
+      "sha256": "01689f44d8197dcb40cd8b46c91c6ec068303ef8b794d9a3c442cc78f10d0e46",
+      "contentId": "voice.sahakara.3c915537906e953a5b3c2520b9550ef3e12e175bcaef9b7f82c2cbab4898691e",
+      "durationMs": 12552,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.sahakara.330dff05577c5c75866d0607fbe2fdd1e5948f7423e429b4f230a14317f79840.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 37387,
+      "sha256": "af30369814877210597facb2538d6a417ea3a799f915ac7980d4f56f1d2aa95d",
+      "contentId": "voice.sahakara.330dff05577c5c75866d0607fbe2fdd1e5948f7423e429b4f230a14317f79840",
+      "durationMs": 10824,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.sahakara.36a97acdf4205e808539ec27243ec41b6a2c56abcf2200ecab37502f2bd99056.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 35228,
+      "sha256": "64aaa6b7fa39020a906757b7d83d1ce9fe686900c4ac354b2721be9df6ab830b",
+      "contentId": "voice.sahakara.36a97acdf4205e808539ec27243ec41b6a2c56abcf2200ecab37502f2bd99056",
+      "durationMs": 10200,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.sahakara.de4cea2d30bb3cec95de23b14277f17228bd311af06b59e1b02005d4b6069c3e.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 39482,
+      "sha256": "f9fba45f0200a3d8c39be5c2ccc04404065eb6a403168a12e71c6823cb66d535",
+      "contentId": "voice.sahakara.de4cea2d30bb3cec95de23b14277f17228bd311af06b59e1b02005d4b6069c3e",
+      "durationMs": 11304,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.ui.167dc2d818606e1c9a451091299c9e34988f28c176a6f64aa6eeeb82c80e2a30.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 33980,
+      "sha256": "8af8c739dfee0f812e7730ed53d17e27deae2a61eff5e5e1dce0e405b3db0bd7",
+      "contentId": "voice.ui.167dc2d818606e1c9a451091299c9e34988f28c176a6f64aa6eeeb82c80e2a30",
+      "durationMs": 10056,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.ui.f5089b9f7790ab8ec80f456c5eb66dfe2331e30ce0bbaa1396b789110dc843ac.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 28626,
+      "sha256": "090b77bb8c7ffbcd0317ee6c7db31f25745849d9b853726eff792029ec6e4236",
+      "contentId": "voice.ui.f5089b9f7790ab8ec80f456c5eb66dfe2331e30ce0bbaa1396b789110dc843ac",
+      "durationMs": 7968,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.ui.94d54dae8717664c1a1b250d7fcaef902daf360823aeaed2b358e6d752902772.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 48865,
+      "sha256": "4f94deec26703fe21ec86514b730268afb88a9a34a48e522fbff7228638e9c2c",
+      "contentId": "voice.ui.94d54dae8717664c1a1b250d7fcaef902daf360823aeaed2b358e6d752902772",
+      "durationMs": 13824,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.ui.0052aceda76089d75317e4b19ba92af6ea87e7453996c7cfa633b5cebb504fab.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 29951,
+      "sha256": "d74e57c1874e59aca57a88ef443486d0fb88a3edec79d32165dac0b2cfac2a9c",
+      "contentId": "voice.ui.0052aceda76089d75317e4b19ba92af6ea87e7453996c7cfa633b5cebb504fab",
+      "durationMs": 8784,
+      "voiceId": "hi-IN-SwaraNeural"
+    },
+    {
+      "path": "packs/ah/hi/1/voice/voice.ui.93545fd060c8b027cc4c687b95e1b65e108f1b55ebd1905890e95b562a3748c6.ogg",
+      "role": "voice",
+      "mediaType": "audio/ogg",
+      "bytes": 34153,
+      "sha256": "3b80c7f167fc35e086fff5d39b926df95476160a0b6d7a12e8614040dd217002",
+      "contentId": "voice.ui.93545fd060c8b027cc4c687b95e1b65e108f1b55ebd1905890e95b562a3748c6",
+      "durationMs": 9936,
+      "voiceId": "hi-IN-SwaraNeural"
+    }
+  ]
+}

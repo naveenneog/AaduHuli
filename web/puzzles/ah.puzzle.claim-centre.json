@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "id": "ah.puzzle.claim-centre",
+  "game": "ah",
+  "world": "parampare",
+  "engine": {
+    "version": "ah-engine-v1"
+  },
+  "ruleset": {
+    "id": "ah.base",
+    "version": 1
+  },
+  "rng": {
+    "algorithm": "xoshiro128ss-v1",
+    "seed": "ah.puzzle.claim-centre.v1"
+  },
+  "titleKey": "ah.puzzle.claim-centre.title",
+  "briefKey": "ah.puzzle.claim-centre.brief",
+  "hintKeys": [
+    "ah.puzzle.claim-centre.hint.1"
+  ],
+  "difficulty": "easy",
+  "position": {
+    "kind": "state",
+    "state": {
+      "rows": 6,
+      "cells": [
+        "T",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "T",
+        null,
+        null,
+        null,
+        null,
+        "T"
+      ],
+      "phase": "placement",
+      "turn": "G",
+      "goatsToPlace": 15,
+      "goatsCaptured": 0,
+      "captureGoal": 6,
+      "winner": null,
+      "lastMove": null
+    },
+    "stateHash": "fa0bde13f9dd399a"
+  },
+  "goal": {
+    "type": "equals",
+    "path": "cells.4",
+    "value": "G"
+  },
+  "constraints": {
+    "maxActions": 1,
+    "allowUndo": true
+  },
+  "solution": [
+    {
+      "type": "place",
+      "to": 4
+    }
+  ],
+  "par": 1
+}

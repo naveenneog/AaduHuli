@@ -1,0 +1,7 @@
+{
+ "Goats enter one by one. Place them on intersections to take space away from the three tigers.": "17cc2cec62f9.opus",
+ "A tiger captures by leaping over one goat into the empty point beyond it.": "ccab15817db3.opus",
+ "The jumped goat leaves the board. Tigers win after six such captures, so never leave an open landing point.": "c4e5845102e6.opus",
+ "Strength is contained by removing space. Place this goat on the tiger’s final open neighbour.": "aea469df3c1b.opus",
+ "Now the tiger can neither step nor leap. Trap all three hunters, and the united flock wins.": "f1677bf7b41f.opus"
+}

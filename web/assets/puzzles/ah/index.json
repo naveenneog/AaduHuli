@@ -1,0 +1,36 @@
+{
+  "game": "ah",
+  "version": "1.6.0",
+  "puzzles": [
+    {
+      "id": "ah.puzzle.claim-centre",
+      "difficulty": "easy",
+      "titleKey": "ah.puzzle.claim-centre.title"
+    },
+    {
+      "id": "ah.puzzle.first-leap",
+      "difficulty": "easy",
+      "titleKey": "ah.puzzle.first-leap.title"
+    },
+    {
+      "id": "ah.puzzle.last-hunt",
+      "difficulty": "medium",
+      "titleKey": "ah.puzzle.last-hunt.title"
+    },
+    {
+      "id": "ah.puzzle.close-apex",
+      "difficulty": "medium",
+      "titleKey": "ah.puzzle.close-apex.title"
+    },
+    {
+      "id": "ah.puzzle.moving-wall",
+      "difficulty": "hard",
+      "titleKey": "ah.puzzle.moving-wall.title"
+    },
+    {
+      "id": "ah.puzzle.choose-prey",
+      "difficulty": "hard",
+      "titleKey": "ah.puzzle.choose-prey.title"
+    }
+  ]
+}

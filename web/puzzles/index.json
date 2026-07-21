@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ah.puzzle.claim-centre",
+    "difficulty": "easy",
+    "file": "ah.puzzle.claim-centre.json"
+  },
+  {
+    "id": "ah.puzzle.first-leap",
+    "difficulty": "easy",
+    "file": "ah.puzzle.first-leap.json"
+  },
+  {
+    "id": "ah.puzzle.last-hunt",
+    "difficulty": "medium",
+    "file": "ah.puzzle.last-hunt.json"
+  },
+  {
+    "id": "ah.puzzle.close-apex",
+    "difficulty": "medium",
+    "file": "ah.puzzle.close-apex.json"
+  },
+  {
+    "id": "ah.puzzle.moving-wall",
+    "difficulty": "hard",
+    "file": "ah.puzzle.moving-wall.json"
+  },
+  {
+    "id": "ah.puzzle.choose-prey",
+    "difficulty": "hard",
+    "file": "ah.puzzle.choose-prey.json"
+  }
+]

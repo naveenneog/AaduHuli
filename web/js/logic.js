@@ -9,6 +9,7 @@
 // immobilise the stronger tigers — teamwork contains raw force. So the two
 // sides are deliberately ASYMMETRIC and must never be flattened into a
 // symmetric abstract game.
+import { createRuleset } from './ruleset.js';
 
 export const ROWS = 6;            // 6 rows -> 21 nodes (fits 3 tigers + 15 goats)
 export const GOATS = 15;
@@ -48,6 +49,73 @@ export function buildBoard(rows = ROWS) {
   return { rows, nodes, adj, jumps, at, count: nodes.length };
 }
 
+export function validateAaduRuleset(spec) {
+  const ruleset = createRuleset(spec, { game: 'ah' });
+  const { board, tigers, goats, capture, win } = ruleset;
+  if (!board || board.kind !== 'graph' || !Array.isArray(board.nodes)
+    || !Array.isArray(board.edges) || !Array.isArray(board.jumps)) {
+    throw new TypeError('Aadu ruleset requires graph nodes, edges and jumps');
+  }
+  const ids = board.nodes.map((node) => node?.id);
+  if (ids.some((id) => !Number.isInteger(id)) || new Set(ids).size !== ids.length
+    || ids.some((id, index) => id !== index)) {
+    throw new RangeError('Aadu ruleset node ids must be contiguous from zero');
+  }
+  const validNode = (id) => Number.isInteger(id) && id >= 0 && id < ids.length;
+  for (const edge of board.edges) {
+    if (!Array.isArray(edge) || edge.length !== 2 || !validNode(edge[0]) || !validNode(edge[1])
+      || edge[0] === edge[1]) throw new RangeError('Aadu ruleset contains an invalid edge');
+  }
+  for (const jump of board.jumps) {
+    if (!Array.isArray(jump) || jump.length !== 3 || jump.some((id) => !validNode(id))
+      || new Set(jump).size !== 3) throw new RangeError('Aadu ruleset contains an invalid jump');
+  }
+  if (!tigers || !Number.isSafeInteger(tigers.count) || tigers.count < 1
+    || !Array.isArray(tigers.starts) || tigers.starts.length !== tigers.count
+    || new Set(tigers.starts).size !== tigers.starts.length || tigers.starts.some((id) => !validNode(id))) {
+    throw new RangeError('Aadu ruleset contains invalid tiger starts/count');
+  }
+  if (!goats || !Number.isSafeInteger(goats.count) || goats.count < 1
+    || typeof goats.placeBeforeMoving !== 'boolean') {
+    throw new RangeError('Aadu ruleset contains invalid goat rules');
+  }
+  if (!capture || capture.mode !== 'jump' || typeof capture.forced !== 'boolean'
+    || !Number.isSafeInteger(capture.goal) || capture.goal < 1) {
+    throw new RangeError('Aadu ruleset contains invalid capture rules');
+  }
+  if (win?.tiger !== 'captureGoal' || win?.goat !== 'immobilizeAllTigers') {
+    throw new RangeError('Aadu ruleset contains unsupported win rules');
+  }
+  return ruleset;
+}
+
+export function buildBoardFromRuleset(spec) {
+  const ruleset = validateAaduRuleset(spec);
+  const nodes = ruleset.board.nodes.map((node) => ({ ...node }));
+  const adj = nodes.map(() => []);
+  for (const [left, right] of ruleset.board.edges) {
+    adj[left].push(right);
+    adj[right].push(left);
+  }
+  const directionRank = new Map(DIRS.map(([dr, di], index) => [`${dr},${di}`, index]));
+  for (const node of nodes) {
+    adj[node.id].sort((left, right) => {
+      const a = nodes[left], b = nodes[right];
+      const ar = directionRank.get(`${a.r - node.r},${a.i - node.i}`) ?? Number.MAX_SAFE_INTEGER;
+      const br = directionRank.get(`${b.r - node.r},${b.i - node.i}`) ?? Number.MAX_SAFE_INTEGER;
+      return ar - br || left - right;
+    });
+  }
+  const jumps = nodes.map(() => []);
+  for (const [from, over, to] of ruleset.board.jumps) jumps[from].push({ over, to });
+  const index = new Map(nodes
+    .filter((node) => Number.isInteger(node.r) && Number.isInteger(node.i))
+    .map((node) => [`${node.r},${node.i}`, node.id]));
+  const rows = nodes.reduce((max, node) => Math.max(max, Number.isInteger(node.r) ? node.r + 1 : 0), 0);
+  const at = (r, i) => index.get(`${r},${i}`);
+  return { rows, nodes, adj, jumps, at, count: nodes.length };
+}
+
 // Tigers start at the apex and the two base corners (the classic opening).
 export function tigerStarts(board) {
   const base = board.rows - 1;
@@ -56,17 +124,26 @@ export function tigerStarts(board) {
 
 // ---------------------------------------------------------------- game state
 export function newGame(opts = {}) {
-  const board = buildBoard(opts.rows || ROWS);
+  const ruleset = opts.ruleset ? validateAaduRuleset(opts.ruleset) : null;
+  const board = ruleset ? buildBoardFromRuleset(ruleset) : buildBoard(opts.rows || ROWS);
   const cells = new Array(board.count).fill(null);   // null | 'T' | 'G'
-  for (const t of tigerStarts(board)) cells[t] = 'T';
+  for (const t of ruleset ? ruleset.tigers.starts : tigerStarts(board)) cells[t] = 'T';
   return {
     board,
     cells,
     phase: 'placement',                 // 'placement' | 'movement'
     turn: 'G',                          // goats place first
-    goatsToPlace: opts.goats ?? GOATS,
+    goatsToPlace: ruleset ? ruleset.goats.count : (opts.goats ?? GOATS),
     goatsCaptured: 0,
-    captureGoal: opts.captureGoal ?? CAPTURE_GOAL,
+    captureGoal: ruleset ? ruleset.capture.goal : (opts.captureGoal ?? CAPTURE_GOAL),
+    rules: {
+      id: ruleset?.id ?? 'ah.base',
+      version: ruleset?.version ?? 1,
+      goatsPlaceBeforeMoving: ruleset?.goats.placeBeforeMoving ?? true,
+      forcedCapture: ruleset?.capture.forced ?? false,
+      tigerWin: ruleset?.win.tiger ?? 'captureGoal',
+      goatWin: ruleset?.win.goat ?? 'immobilizeAllTigers',
+    },
     winner: null,
     lastMove: null,
     event: null,
@@ -86,20 +163,23 @@ export function legalMoves(state, side = state.turn) {
   if (side === 'G') {
     if (state.phase === 'placement' && state.goatsToPlace > 0) {
       for (let n = 0; n < board.count; n++) if (cells[n] === null) moves.push({ type: 'place', to: n });
-    } else {
+    }
+    if (state.phase !== 'placement' || !(state.rules?.goatsPlaceBeforeMoving ?? true)) {
       for (let n = 0; n < board.count; n++) {
         if (cells[n] !== 'G') continue;
         for (const a of board.adj[n]) if (cells[a] === null) moves.push({ type: 'move', from: n, to: a });
       }
     }
   } else {
+    const steps = [], captures = [];
     for (let n = 0; n < board.count; n++) {
       if (cells[n] !== 'T') continue;
-      for (const a of board.adj[n]) if (cells[a] === null) moves.push({ type: 'move', from: n, to: a });
+      for (const a of board.adj[n]) if (cells[a] === null) steps.push({ type: 'move', from: n, to: a });
       for (const j of board.jumps[n]) if (cells[j.over] === 'G' && cells[j.to] === null) {
-        moves.push({ type: 'jump', from: n, to: j.to, over: j.over });
+        captures.push({ type: 'jump', from: n, to: j.to, over: j.over });
       }
     }
+    moves.push(...(state.rules?.forcedCapture && captures.length ? captures : [...steps, ...captures]));
   }
   return moves;
 }
@@ -134,9 +214,10 @@ export function applyMove(state, move) {
 }
 
 function resolveWin(s) {
-  if (s.goatsCaptured >= s.captureGoal) { s.winner = 'T'; return; }
+  if ((s.rules?.tigerWin ?? 'captureGoal') === 'captureGoal' && s.goatsCaptured >= s.captureGoal) { s.winner = 'T'; return; }
   // goats win when every tiger is immobilised (no step and no jump anywhere)
-  if (legalMoves(s, 'T').length === 0) s.winner = 'G';
+  if ((s.rules?.goatWin ?? 'immobilizeAllTigers') === 'immobilizeAllTigers'
+    && legalMoves(s, 'T').length === 0) s.winner = 'G';
 }
 
 // count of goats currently on the board
@@ -209,18 +290,20 @@ function search(state, depth, alpha, beta) {
 }
 
 // Pick a move for the side to move. `level` is search depth in plies (1..4).
-export function bestMove(state, level = 2) {
+// An optional seeded generator breaks equal-score ties without affecting search order.
+export function bestMove(state, level = 2, rng = null) {
   const moves = orderedMoves(state);
   if (moves.length === 0) return null;
-  if (moves.length === 1) return moves[0];
+  if (moves.length === 1) return rng ? rng.pick(moves) : moves[0];
   const goats = state.turn === 'G';
-  let best = moves[0], bestScore = goats ? -Infinity : Infinity;
+  let bestMoves = [], bestScore = goats ? -Infinity : Infinity;
   for (const mv of moves) {
     const ns = applyMove(state, mv);
     const sc = ns.winner ? evaluate(ns) : search(ns, level - 1, -Infinity, Infinity);
-    if (goats ? sc > bestScore : sc < bestScore) { bestScore = sc; best = mv; }
+    if (goats ? sc > bestScore : sc < bestScore) { bestScore = sc; bestMoves = [mv]; }
+    else if (sc === bestScore) bestMoves.push(mv);
   }
-  return best;
+  return rng ? rng.pick(bestMoves) : bestMoves[0];
 }
 
 // ---------------------------------------------------------------- world data

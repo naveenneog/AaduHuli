@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "id": "ah.puzzle.first-leap",
+  "game": "ah",
+  "world": "parampare",
+  "engine": {
+    "version": "ah-engine-v1"
+  },
+  "ruleset": {
+    "id": "ah.base",
+    "version": 1
+  },
+  "rng": {
+    "algorithm": "xoshiro128ss-v1",
+    "seed": "ah.puzzle.first-leap.v1"
+  },
+  "titleKey": "ah.puzzle.first-leap.title",
+  "briefKey": "ah.puzzle.first-leap.brief",
+  "hintKeys": [
+    "ah.puzzle.first-leap.hint.1"
+  ],
+  "difficulty": "easy",
+  "position": {
+    "kind": "state",
+    "state": {
+      "rows": 6,
+      "cells": [
+        "T",
+        "G",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "T",
+        null,
+        null,
+        null,
+        null,
+        "T"
+      ],
+      "phase": "placement",
+      "turn": "T",
+      "goatsToPlace": 14,
+      "goatsCaptured": 0,
+      "captureGoal": 6,
+      "winner": null,
+      "lastMove": null
+    },
+    "stateHash": "010cb93445723cad"
+  },
+  "goal": {
+    "type": "atLeast",
+    "path": "goatsCaptured",
+    "n": 1
+  },
+  "constraints": {
+    "maxActions": 1,
+    "allowUndo": true
+  },
+  "solution": [
+    {
+      "type": "jump",
+      "from": 0,
+      "over": 1,
+      "to": 3
+    }
+  ],
+  "par": 1
+}

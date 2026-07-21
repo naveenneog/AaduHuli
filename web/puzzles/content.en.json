@@ -1,0 +1,20 @@
+{
+  "ah.puzzle.claim-centre.title": "Claim the centre",
+  "ah.puzzle.claim-centre.brief": "Place one goat on the central crossing.",
+  "ah.puzzle.claim-centre.hint.1": "The central point touches six paths.",
+  "ah.puzzle.first-leap.title": "The first leap",
+  "ah.puzzle.first-leap.brief": "Capture the exposed goat in one tiger move.",
+  "ah.puzzle.first-leap.hint.1": "A capture needs an empty landing point beyond the goat.",
+  "ah.puzzle.last-hunt.title": "The last hunt",
+  "ah.puzzle.last-hunt.brief": "The tigers need one final capture to win.",
+  "ah.puzzle.last-hunt.hint.1": "Look down the left edge from the apex.",
+  "ah.puzzle.close-apex.title": "Close the apex",
+  "ah.puzzle.close-apex.brief": "Place the final goat so every tiger is trapped.",
+  "ah.puzzle.close-apex.hint.1": "Only one empty point is still giving a tiger room.",
+  "ah.puzzle.moving-wall.title": "Move the wall",
+  "ah.puzzle.moving-wall.brief": "Shift one goat and seal the hunters without opening another lane.",
+  "ah.puzzle.moving-wall.hint.1": "The goat at the centre can close the apex safely.",
+  "ah.puzzle.choose-prey.title": "Choose the prey",
+  "ah.puzzle.choose-prey.brief": "Two goats can be leapt. Capture the goat that lands the tiger on the right branch.",
+  "ah.puzzle.choose-prey.hint.1": "The correct leap begins at the apex and ends on node five."
+}

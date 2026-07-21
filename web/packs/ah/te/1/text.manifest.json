@@ -1,0 +1,49 @@
+{
+  "format": "tbg-language-pack",
+  "schema": 1,
+  "game": "ah",
+  "language": "te",
+  "version": "1.8.0-alpha.1",
+  "contentVersion": 1,
+  "component": "text",
+  "fallbackLanguage": "en",
+  "bytes": 45225,
+  "sha256": "005a8954419b2084242a3f774ba3d9e7466e639eaa62b0c970fe6ca7147f2da6",
+  "files": [
+    {
+      "path": "packs/ah/te/1/ui.json",
+      "role": "ui",
+      "mediaType": "application/json",
+      "bytes": 27677,
+      "sha256": "40203efd5cdd3a1a7e18646b596101f9f7a706050adae10bef3faa9a1e97871a"
+    },
+    {
+      "path": "packs/ah/te/1/world-aranya.json",
+      "role": "world",
+      "mediaType": "application/json",
+      "bytes": 4207,
+      "sha256": "9ce12d8691f57adbe0d12603d5ee34206b552c90ce19630305903d4b0b769be1"
+    },
+    {
+      "path": "packs/ah/te/1/world-panchatantra.json",
+      "role": "world",
+      "mediaType": "application/json",
+      "bytes": 4406,
+      "sha256": "959dacc54e766e1db3743b8ab27f3def45d73ebf360e8d04cd7ac6b923dc99d1"
+    },
+    {
+      "path": "packs/ah/te/1/world-parampare.json",
+      "role": "world",
+      "mediaType": "application/json",
+      "bytes": 4443,
+      "sha256": "a038a7279260ea989dd16131648aafbb0f0e6597ecc118968c65a5a540965860"
+    },
+    {
+      "path": "packs/ah/te/1/world-sahakara.json",
+      "role": "world",
+      "mediaType": "application/json",
+      "bytes": 4492,
+      "sha256": "4fbf74cd80ff4100b2e97dfeffa578e37738e0113b98510b5f46b17b185beefe"
+    }
+  ]
+}

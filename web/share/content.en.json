@@ -1,0 +1,8 @@
+{
+  "ah.share.result.win.title": "A Victory on the Aadu Huli Board",
+  "ah.share.result.win.body": "The match was won in {moves} moves with {captures} goats captured.",
+  "ah.share.result.loss.title": "The Hunt Is Complete",
+  "ah.share.result.loss.body": "The match ended after {moves} moves with {captures} goats captured.",
+  "ah.share.puzzle.title": "Aadu Huli Puzzle Solved",
+  "ah.share.puzzle.body": "Solved in {moves} moves · par {par}."
+}

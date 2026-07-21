@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "id": "ah.puzzle.last-hunt",
+  "game": "ah",
+  "world": "parampare",
+  "engine": {
+    "version": "ah-engine-v1"
+  },
+  "ruleset": {
+    "id": "ah.base",
+    "version": 1
+  },
+  "rng": {
+    "algorithm": "xoshiro128ss-v1",
+    "seed": "ah.puzzle.last-hunt.v1"
+  },
+  "titleKey": "ah.puzzle.last-hunt.title",
+  "briefKey": "ah.puzzle.last-hunt.brief",
+  "hintKeys": [
+    "ah.puzzle.last-hunt.hint.1"
+  ],
+  "difficulty": "medium",
+  "position": {
+    "kind": "state",
+    "state": {
+      "rows": 6,
+      "cells": [
+        "T",
+        "G",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "T",
+        null,
+        null,
+        null,
+        null,
+        "T"
+      ],
+      "phase": "placement",
+      "turn": "T",
+      "goatsToPlace": 9,
+      "goatsCaptured": 5,
+      "captureGoal": 6,
+      "winner": null,
+      "lastMove": null
+    },
+    "stateHash": "66441d3e52dc0dc1"
+  },
+  "goal": {
+    "type": "winnerIs",
+    "side": "T"
+  },
+  "constraints": {
+    "maxActions": 1,
+    "allowUndo": true
+  },
+  "solution": [
+    {
+      "type": "jump",
+      "from": 0,
+      "over": 1,
+      "to": 3
+    }
+  ],
+  "par": 1
+}

@@ -1,0 +1,8 @@
+{
+  "ah.recap.open-landing": "This goat move left a clear landing point; a tiger captured on the next turn.",
+  "ah.recap.capture.swing": "The tigers reached capture {captured} of {goal}.",
+  "ah.recap.capture.final": "Capture {captured} reached the goal and decided the hunt.",
+  "ah.recap.tigers.narrowed": "The goats cut tiger mobility from {before} moves to {after}.",
+  "ah.recap.tigers.nearly-trapped": "Only {after} tiger moves remained after this goat move.",
+  "ah.recap.tigers.trapped-win": "The last route closed; every tiger was immobilized."
+}

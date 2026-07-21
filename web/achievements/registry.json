@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "version": 1,
+  "game": "ah",
+  "achievements": [
+    {
+      "id": "first-match",
+      "titleKey": "ah.achievement.first-match.title",
+      "descKey": "ah.achievement.first-match.desc",
+      "icon": "board-knot",
+      "tier": "bronze",
+      "when": { "type": "counterAtLeast", "counter": "games.played", "atLeast": 1 }
+    },
+    {
+      "id": "first-win",
+      "titleKey": "ah.achievement.first-win.title",
+      "descKey": "ah.achievement.first-win.desc",
+      "icon": "victory-leaf",
+      "tier": "bronze",
+      "when": { "type": "counterAtLeast", "counter": "games.won", "atLeast": 1 }
+    },
+    {
+      "id": "six-puzzles",
+      "titleKey": "ah.achievement.six-puzzles.title",
+      "descKey": "ah.achievement.six-puzzles.desc",
+      "icon": "puzzle-knot",
+      "tier": "silver",
+      "when": { "type": "counterAtLeast", "counter": "puzzles.solved", "atLeast": 6 }
+    },
+    {
+      "id": "first-daily",
+      "titleKey": "ah.achievement.first-daily.title",
+      "descKey": "ah.achievement.first-daily.desc",
+      "icon": "daily-lamp",
+      "tier": "bronze",
+      "when": { "type": "dailyCountAtLeast", "atLeast": 1 }
+    },
+    {
+      "id": "steady-rhythm",
+      "titleKey": "ah.achievement.steady-rhythm.title",
+      "descKey": "ah.achievement.steady-rhythm.desc",
+      "icon": "streak-thread",
+      "tier": "silver",
+      "when": { "type": "streakBestAtLeast", "atLeast": 3 }
+    },
+    {
+      "id": "first-leap",
+      "titleKey": "ah.achievement.first-leap.title",
+      "descKey": "ah.achievement.first-leap.desc",
+      "icon": "tiger-paw",
+      "tier": "bronze",
+      "when": { "type": "logStat", "evaluator": "ah.capture-count", "atLeast": 1 }
+    },
+    {
+      "id": "living-wall",
+      "titleKey": "ah.achievement.living-wall.title",
+      "descKey": "ah.achievement.living-wall.desc",
+      "icon": "trap-ring",
+      "tier": "gold",
+      "when": { "type": "logStat", "evaluator": "ah.goat-immobilization-win", "atLeast": 1 }
+    },
+    {
+      "id": "sixfold-hunt",
+      "titleKey": "ah.achievement.sixfold-hunt.title",
+      "descKey": "ah.achievement.sixfold-hunt.desc",
+      "icon": "capture-ring",
+      "tier": "gold",
+      "when": { "type": "logStat", "evaluator": "ah.tiger-capture-goal-win", "atLeast": 1 }
+    },
+    {
+      "id": "untouched-flock",
+      "titleKey": "ah.achievement.untouched-flock.title",
+      "descKey": "ah.achievement.untouched-flock.desc",
+      "icon": "goat-shield",
+      "tier": "gold",
+      "when": { "type": "logStat", "evaluator": "ah.captureless-goat-win", "atLeast": 1 }
+    }
+  ]
+}

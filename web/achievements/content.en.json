@@ -1,0 +1,20 @@
+{
+  "ah.achievement.first-match.title": "First Steps",
+  "ah.achievement.first-match.desc": "Complete your first match on the Aadu Huli board.",
+  "ah.achievement.first-win.title": "A Quiet Victory",
+  "ah.achievement.first-win.desc": "Win your first match as the local player.",
+  "ah.achievement.six-puzzles.title": "Pattern Keeper",
+  "ah.achievement.six-puzzles.desc": "Solve all six Aadu Huli puzzles.",
+  "ah.achievement.first-daily.title": "Morning Lamp",
+  "ah.achievement.first-daily.desc": "Complete a daily challenge.",
+  "ah.achievement.steady-rhythm.title": "Steady Rhythm",
+  "ah.achievement.steady-rhythm.desc": "Build a best daily rhythm of three days.",
+  "ah.achievement.first-leap.title": "The Tiger Leaps",
+  "ah.achievement.first-leap.desc": "Make a tiger capture in a completed match.",
+  "ah.achievement.living-wall.title": "The Living Wall",
+  "ah.achievement.living-wall.desc": "Win for the goats by leaving every tiger without a legal move.",
+  "ah.achievement.sixfold-hunt.title": "Sixfold Hunt",
+  "ah.achievement.sixfold-hunt.desc": "Win for the tigers by reaching the capture goal.",
+  "ah.achievement.untouched-flock.title": "Untouched Flock",
+  "ah.achievement.untouched-flock.desc": "Win for the goats without conceding a single capture."
+}

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "id": "ah.puzzle.close-apex",
+  "game": "ah",
+  "world": "parampare",
+  "engine": {
+    "version": "ah-engine-v1"
+  },
+  "ruleset": {
+    "id": "ah.base",
+    "version": 1
+  },
+  "rng": {
+    "algorithm": "xoshiro128ss-v1",
+    "seed": "ah.puzzle.close-apex.v1"
+  },
+  "titleKey": "ah.puzzle.close-apex.title",
+  "briefKey": "ah.puzzle.close-apex.brief",
+  "hintKeys": [
+    "ah.puzzle.close-apex.hint.1"
+  ],
+  "difficulty": "medium",
+  "position": {
+    "kind": "state",
+    "state": {
+      "rows": 6,
+      "cells": [
+        "T",
+        null,
+        "G",
+        "G",
+        null,
+        "G",
+        "G",
+        null,
+        null,
+        "G",
+        "G",
+        "G",
+        "G",
+        "G",
+        "G",
+        "T",
+        "G",
+        "G",
+        "G",
+        "G",
+        "T"
+      ],
+      "phase": "placement",
+      "turn": "G",
+      "goatsToPlace": 1,
+      "goatsCaptured": 0,
+      "captureGoal": 6,
+      "winner": null,
+      "lastMove": null
+    },
+    "stateHash": "2efcbeb05f2548e7"
+  },
+  "goal": {
+    "type": "winnerIs",
+    "side": "G"
+  },
+  "constraints": {
+    "maxActions": 1,
+    "allowUndo": true
+  },
+  "solution": [
+    {
+      "type": "place",
+      "to": 1
+    }
+  ],
+  "par": 1
+}

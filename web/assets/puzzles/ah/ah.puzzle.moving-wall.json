@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "id": "ah.puzzle.moving-wall",
+  "game": "ah",
+  "world": "parampare",
+  "engine": {
+    "version": "ah-engine-v1"
+  },
+  "ruleset": {
+    "id": "ah.base",
+    "version": 1
+  },
+  "rng": {
+    "algorithm": "xoshiro128ss-v1",
+    "seed": "ah.puzzle.moving-wall.v1"
+  },
+  "titleKey": "ah.puzzle.moving-wall.title",
+  "briefKey": "ah.puzzle.moving-wall.brief",
+  "hintKeys": [
+    "ah.puzzle.moving-wall.hint.1"
+  ],
+  "difficulty": "hard",
+  "position": {
+    "kind": "state",
+    "state": {
+      "rows": 6,
+      "cells": [
+        "T",
+        null,
+        "G",
+        "G",
+        "G",
+        "G",
+        "G",
+        null,
+        null,
+        "G",
+        "G",
+        "G",
+        "G",
+        "G",
+        "G",
+        "T",
+        "G",
+        "G",
+        "G",
+        "G",
+        "T"
+      ],
+      "phase": "movement",
+      "turn": "G",
+      "goatsToPlace": 0,
+      "goatsCaptured": 0,
+      "captureGoal": 6,
+      "winner": null,
+      "lastMove": null
+    },
+    "stateHash": "17999688c913f2e7"
+  },
+  "goal": {
+    "type": "winnerIs",
+    "side": "G"
+  },
+  "constraints": {
+    "maxActions": 1,
+    "allowUndo": true
+  },
+  "solution": [
+    {
+      "type": "move",
+      "from": 4,
+      "to": 1
+    }
+  ],
+  "par": 1
+}

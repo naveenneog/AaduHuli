@@ -20,25 +20,21 @@
       <img class="hero-img" src="assets/brand/hero.png" alt="Aadu Huli — tigers and goats" />
       <div class="kn">ಆಡು ಹುಲಿ</div>
       <h1>Aadu Huli</h1>
-      <p>The ancient tigers-and-goats game of Karnataka, reborn in glowing 3D. Three tigers hunt a scattered
-        flock — but fifteen goats, standing together, can trap the mighty. <b>Weak alone, unbeatable united.</b></p>
+      <p><span data-i18n>The ancient tigers-and-goats game of Karnataka, reborn in glowing 3D. Three tigers hunt a scattered flock — but fifteen goats, standing together, can trap the mighty.</span> <b data-i18n>Weak alone, unbeatable united.</b></p>
       <div class="cta">
-        <a class="primary" href="setup.html">Play now →</a>
-        <a class="ghost" href="https://github.com/naveenneog/AaduHuli/releases/latest/download/AaduHuli.apk">Android APK</a>
+        <a class="primary" href="setup.html" data-i18n>Play now →</a>
+        <a class="ghost" href="https://github.com/naveenneog/AaduHuli/releases/latest/download/AaduHuli.apk" data-i18n>Android APK</a>
       </div>
     </div>
 
     <div class="feat">
-      <div class="f"><b>Original intent, preserved</b><p>Not a symmetric abstract game — an asymmetric hunt.
-        Tigers jump to capture; goats win only by uniting until no tiger can move.</p></div>
-      <div class="f"><b>Three worlds, one board</b><p>The forest <i>Aranya</i>, a modern farmers' <i>Sahakara</i>
-        cooperative, and a <i>Panchatantra</i> fable — each re-reads the same lesson of collective strength.</p></div>
-      <div class="f"><b>Glowing 3D &amp; a mind to beat</b><p>Bloom-lit tigers and goats, mobile-first touch, and an
-        asymmetric AI that hunts as tigers or defends as goats.</p></div>
+      <div class="f"><b data-i18n>Original intent, preserved</b><p data-i18n>Not a symmetric abstract game — an asymmetric hunt. Tigers jump to capture; goats win only by uniting until no tiger can move.</p></div>
+      <div class="f"><b data-i18n>Three worlds, one board</b><p data-i18n>The forest <i>Aranya</i>, a modern farmers' <i>Sahakara</i> cooperative, and a <i>Panchatantra</i> fable — each re-reads the same lesson of collective strength.</p></div>
+      <div class="f"><b data-i18n>Glowing 3D &amp; a mind to beat</b><p data-i18n>Bloom-lit tigers and goats, mobile-first touch, and an asymmetric AI that hunts as tigers or defends as goats.</p></div>
     </div>
 
-    <p class="foot">Part of <a href="../index.html">Traditional Board Games</a> · reconstructed with original intent ·
-      built with GitHub Copilot CLI</p>
+    <p class="foot"><span data-i18n>Part of</span> <a href="../index.html" data-i18n>Traditional Board Games</a> ·
+      <span data-i18n>reconstructed with original intent</span> · <span data-i18n>built with GitHub Copilot CLI</span></p>
   </div>
   <script>
     // progressively upgrade the hero image to the Sora intro film when present
@@ -47,6 +43,15 @@
         var v = document.createElement('video'); v.className = 'hero-img'; v.src = 'assets/brand/intro.mp4';
         v.poster = img.getAttribute('src'); v.autoplay = v.loop = v.muted = v.playsInline = true;
         v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); img.replaceWith(v); }).catch(function () {}); })();
+  </script>
+  <script type="module">
+    import { setLang, savedLang, loadUII18n, localizeUI, t } from './js/i18n.js';
+    const lang = savedLang('ah');
+    setLang(lang);
+    document.documentElement.lang = lang;
+    await loadUII18n('ah');
+    localizeUI();
+    document.title = t('Aadu Huli — tigers & goats, reborn in 3D');
   </script>
 </body>
 </html>

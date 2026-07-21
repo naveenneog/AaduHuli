@@ -1,11 +1,17 @@
 // Lobby controller: pick a world, side (goats/tigers or hotseat), and difficulty,
 // then launch the 3D game. Mobile-first, keyboard + tap friendly.
 import { WORLDS, worldById, saveGame, loadGame } from './config.js';
+import { setLang, savedLang, loadUII18n, localizeUI, t as tr } from './i18n.js';
 
 const $ = (s) => document.querySelector(s);
 const prev = loadGame();
 const params = new URLSearchParams(location.search);
 let sel = { world: params.get('world') || prev.world || 'parampare', mode: prev.mode || 'ai', side: prev.side || 'G', level: prev.level || 2 };
+
+const uiLang = savedLang('ah');
+setLang(uiLang);
+document.documentElement.lang = uiLang;
+await loadUII18n('ah');
 
 // --- world cards ---
 const grid = $('#worlds');
@@ -13,9 +19,11 @@ grid.innerHTML = WORLDS.map((w) => `
   <button class="card" data-id="${w.id}" style="--a:${w.accent};--t:${w.tiger};--g:${w.goat};--bg:${w.bg}" aria-pressed="false">
     <span class="kn">${w.kannada}</span>
     <span class="tt">${w.title}</span>
-    <span class="tag">${w.tag}</span>
-    <span class="era ${w.era}">${w.era}</span>
+    <span class="tag" data-i18n="${w.tag}">${tr(w.tag)}</span>
+    <span class="era ${w.era}" data-i18n="${w.era}">${tr(w.era)}</span>
   </button>`).join('');
+localizeUI();
+document.title = tr('Aadu Huli — choose your world');
 
 function paint() {
   document.querySelectorAll('.card').forEach((c) => {
